@@ -243,3 +243,25 @@ Append-only. Newest entries at the **bottom**.
 **Open:** Browser tab title still leads with UI/UX. Manwë resume test is undecided. Photography masters are still open. Confirm one real visit after the `8c379f8` deploy.
 
 **Next:** Open `/blackwave` after deploy and confirm the email plus one row on `/blackwave/visits`.
+
+---
+
+## 2026-11-30 — Session close
+
+**Focus:** Find out whether anyone opened `/blackwave`, then make the next open reliable.
+
+**Found:** The visit store was empty. Commit `a44f758` had removed `<script src="track.js">` from the static page on 22 November, so production opens were never stored and never emailed. The live API was still connected: an empty POST returned "Bad event" (HTTP 400). An interview had already happened, and those views cannot be recovered.
+
+**Shipped, already pushed:**
+- `476321a` — The open is stored when `/blackwave` is requested. `track.js` is back and records chapters and clicks only.
+- `a36d191` — Each visit row keeps country, city, and phone, tablet, or desktop. The IP address is not stored. The open email includes that line.
+- `f895c08` — The visit list was briefly left open with no key.
+- `5514487` — `/blackwave/visits` asks for a password again, then stays unlocked in that browser for 30 days.
+
+**Checked:** `npm run typecheck` passed after each of those changes. The live page was not opened, so this session created no visit and no email.
+
+**Left untracked on purpose:** `.tmp-shots/`, Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `videos/yca/`.
+
+**Open:** Confirm one real visit after the `5514487` deploy. The application page still does not tell the visitor that the open is logged. Browser tab title still leads with UI/UX. Manwë resume test is undecided.
+
+**Next:** Open `/blackwave` after deploy and confirm the email plus one row on `/blackwave/visits`.
