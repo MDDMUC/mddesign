@@ -1,4 +1,7 @@
+import { createHash } from 'node:crypto'
 import type { Metadata } from 'next'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { listVisits, visitStoreConfigured, type Visit } from '@/lib/blackwave-visits'
 import styles from './page.module.css'
 
@@ -7,6 +10,27 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Blackwave visits',
   robots: { index: false, follow: false },
+}
+
+const PASSWORD = 'Blackwave'
+
+function passToken(): string {
+  return createHash('sha256').update(`blackwave-visits:${PASSWORD}`).digest('hex')
+}
+
+async function unlock(formData: FormData) {
+  'use server'
+  const given = String(formData.get('password') ?? '')
+  if (given !== PASSWORD) redirect('/blackwave/visits?error=1')
+  const jar = await cookies()
+  jar.set('bw_visits', passToken(), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/blackwave/visits',
+    maxAge: 60 * 60 * 24 * 30,
+  })
+  redirect('/blackwave/visits')
 }
 
 function when(iso: string): string {
@@ -71,10 +95,18 @@ function VisitList({ visits }: { visits: Visit[] }) {
   )
 }
 
-export default async function BlackwaveVisitsPage() {
+export default async function BlackwaveVisitsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>
+}) {
+  const query = await searchParams
+  const jar = await cookies()
+  const open = jar.get('bw_visits')?.value === passToken()
+
   let visits: Visit[] = []
   let readError = ''
-  if (visitStoreConfigured()) {
+  if (open && visitStoreConfigured()) {
     try {
       visits = await listVisits()
     } catch {
@@ -91,15 +123,28 @@ export default async function BlackwaveVisitsPage() {
         such as /blackwave?ref=name to tell one recipient from another.
       </p>
 
-      {!visitStoreConfigured() ? (
+      {!open ? (
+        <form className={styles.form} action={unlock}>
+          <label className={styles.label} htmlFor="password">
+            Password
+          </label>
+          <input className={styles.input} id="password" name="password" type="password" required />
+          <button className={styles.button} type="submit">
+            Open
+          </button>
+          {query.error ? <p className={styles.error}>That password does not match.</p> : null}
+        </form>
+      ) : null}
+
+      {open && !visitStoreConfigured() ? (
         <p className={styles.note}>
           The visit store is not connected yet. The Redis URL and token need to
           be set, then the site redeployed.
         </p>
       ) : null}
 
-      {readError ? <p className={styles.note}>{readError}</p> : null}
-      {!readError && visitStoreConfigured() ? <VisitList visits={visits} /> : null}
+      {open && readError ? <p className={styles.note}>{readError}</p> : null}
+      {open && !readError && visitStoreConfigured() ? <VisitList visits={visits} /> : null}
     </main>
   )
 }
