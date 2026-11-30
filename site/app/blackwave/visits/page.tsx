@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
 import { listVisits, visitStoreConfigured, type Visit } from '@/lib/blackwave-visits'
 import styles from './page.module.css'
 
@@ -9,24 +7,6 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Blackwave visits',
   robots: { index: false, follow: false },
-}
-
-async function unlock(formData: FormData) {
-  'use server'
-  const expected = process.env.BLACKWAVE_READ_KEY
-  const key = String(formData.get('key') ?? '')
-  if (!expected || key !== expected) {
-    redirect('/blackwave/visits?error=1')
-  }
-  const jar = await cookies()
-  jar.set('bw_read', key, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/blackwave/visits',
-    maxAge: 60 * 60 * 24 * 30,
-  })
-  redirect('/blackwave/visits')
 }
 
 function when(iso: string): string {
@@ -91,19 +71,10 @@ function VisitList({ visits }: { visits: Visit[] }) {
   )
 }
 
-export default async function BlackwaveVisitsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>
-}) {
-  const query = await searchParams
-  const jar = await cookies()
-  const key = process.env.BLACKWAVE_READ_KEY
-  const open = Boolean(key) && jar.get('bw_read')?.value === key
-
+export default async function BlackwaveVisitsPage() {
   let visits: Visit[] = []
   let readError = ''
-  if (open && visitStoreConfigured()) {
+  if (visitStoreConfigured()) {
     try {
       visits = await listVisits()
     } catch {
@@ -120,28 +91,15 @@ export default async function BlackwaveVisitsPage({
         such as /blackwave?ref=name to tell one recipient from another.
       </p>
 
-      {!key || !visitStoreConfigured() ? (
+      {!visitStoreConfigured() ? (
         <p className={styles.note}>
-          The visit store is not connected yet. The Redis URL, token, and
-          BLACKWAVE_READ_KEY need to be set, then the site redeployed.
+          The visit store is not connected yet. The Redis URL and token need to
+          be set, then the site redeployed.
         </p>
       ) : null}
 
-      {key && !open ? (
-        <form className={styles.form} action={unlock}>
-          <label className={styles.label} htmlFor="key">
-            Read key
-          </label>
-          <input className={styles.input} id="key" name="key" type="password" required />
-          <button className={styles.button} type="submit">
-            Open
-          </button>
-          {query.error ? <p className={styles.error}>That key does not match.</p> : null}
-        </form>
-      ) : null}
-
-      {open && readError ? <p className={styles.note}>{readError}</p> : null}
-      {open && !readError && visitStoreConfigured() ? <VisitList visits={visits} /> : null}
+      {readError ? <p className={styles.note}>{readError}</p> : null}
+      {!readError && visitStoreConfigured() ? <VisitList visits={visits} /> : null}
     </main>
   )
 }
