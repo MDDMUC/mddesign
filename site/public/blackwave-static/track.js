@@ -2,15 +2,15 @@
 (function () {
   var params = new URLSearchParams(location.search)
   var ref = (params.get('ref') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40)
-  var sid = ''
+  var sid = (params.get('sid') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40)
   try {
-    sid = sessionStorage.getItem('bw-sid') || ''
+    if (!/^[a-zA-Z0-9_-]{8,40}$/.test(sid)) sid = sessionStorage.getItem('bw-sid') || ''
     if (!/^[a-zA-Z0-9_-]{8,40}$/.test(sid)) {
       sid = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10)
-      sessionStorage.setItem('bw-sid', sid)
     }
+    sessionStorage.setItem('bw-sid', sid)
   } catch (e) {
-    sid = 'anon' + Date.now().toString(36)
+    if (!/^[a-zA-Z0-9_-]{8,40}$/.test(sid)) sid = 'anon' + Date.now().toString(36)
   }
 
   var seen = {}
@@ -31,8 +31,6 @@
       keepalive: true,
     }).catch(function () {})
   }
-
-  send('open', 'page')
 
   var sections = document.querySelectorAll('section[id]')
   if ('IntersectionObserver' in window) {

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
+import { recordPageOpen } from '@/lib/blackwave-open'
 
 export const metadata: Metadata = {
   title: 'Blackwave — Martin Drexler',
@@ -16,8 +18,25 @@ export default async function BlackwavePage({
   const query = await searchParams
   const raw = typeof query.ref === 'string' ? query.ref : ''
   const ref = raw.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40)
-  const src = ref
-    ? `/blackwave-static/index.html?ref=${encodeURIComponent(ref)}`
+  const requestHeaders = await headers()
+  const sid = requestHeaders.get('x-bw-sid') ?? ''
+  const prefetch =
+    requestHeaders.get('next-router-prefetch') === '1' ||
+    requestHeaders.get('purpose') === 'prefetch'
+  const documentRequest = requestHeaders.get('sec-fetch-dest') === 'document'
+  if (sid && documentRequest && !prefetch) {
+    try {
+      await recordPageOpen(sid, ref)
+    } catch (err) {
+      console.error('Blackwave open was not stored', err)
+    }
+  }
+  const params = new URLSearchParams()
+  if (ref) params.set('ref', ref)
+  if (/^[a-zA-Z0-9_-]{8,40}$/.test(sid)) params.set('sid', sid)
+  const queryString = params.toString()
+  const src = queryString
+    ? `/blackwave-static/index.html?${queryString}`
     : '/blackwave-static/index.html'
 
   return (
