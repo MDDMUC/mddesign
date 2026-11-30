@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { recordPageOpen } from '@/lib/blackwave-open'
+import { openPlaceFromHeaders, recordPageOpen } from '@/lib/blackwave-open'
 
 export const metadata: Metadata = {
   title: 'Blackwave — Martin Drexler',
@@ -26,7 +26,7 @@ export default async function BlackwavePage({
   const documentRequest = requestHeaders.get('sec-fetch-dest') === 'document'
   if (sid && documentRequest && !prefetch) {
     try {
-      await recordPageOpen(sid, ref)
+      await recordPageOpen(sid, ref, openPlaceFromHeaders(requestHeaders))
     } catch (err) {
       console.error('Blackwave open was not stored', err)
     }

@@ -41,6 +41,22 @@ function when(iso: string): string {
   }).format(date)
 }
 
+function placeLine(visit: Visit): string {
+  const country = countryName(visit.country)
+  const where = [visit.city, country].filter(Boolean).join(', ')
+  const device = visit.device ? visit.device.charAt(0).toUpperCase() + visit.device.slice(1) : ''
+  return [where, device].filter(Boolean).join(' · ')
+}
+
+function countryName(code: string): string {
+  if (!code) return ''
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code
+  } catch {
+    return code
+  }
+}
+
 function VisitList({ visits }: { visits: Visit[] }) {
   if (visits.length === 0) {
     return <p className={styles.empty}>No one has opened the page yet.</p>
@@ -57,6 +73,8 @@ function VisitList({ visits }: { visits: Visit[] }) {
             </span>
           </div>
           <p className={styles.meta}>
+            {placeLine(visit)}
+            {placeLine(visit) ? <span aria-hidden="true"> · </span> : null}
             {visit.reachedEnd ? 'Reached the end' : `${visit.sections.length} chapters`}
             <span aria-hidden="true"> · </span>
             {visit.sid.slice(-6)}

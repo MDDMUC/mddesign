@@ -9,6 +9,9 @@ export type Visit = {
   sections: string[]
   clicks: string[]
   reachedEnd: boolean
+  country: string
+  city: string
+  device: string
 }
 
 type Kind = 'open' | 'section' | 'click'
@@ -19,11 +22,17 @@ type Event = {
   id: string
   ref: string
   at: string
+  country?: string
+  city?: string
+  device?: string
 }
 
 const SID_RE = /^[a-zA-Z0-9_-]{8,40}$/
 const ID_RE = /^[a-zA-Z0-9_.:/#?&=%-]{1,120}$/
 const REF_RE = /^[a-zA-Z0-9_-]{0,40}$/
+const COUNTRY_RE = /^[A-Z]{2}$/
+const CITY_RE = /^[\p{L}\p{M}0-9 .,'-]{1,80}$/u
+const DEVICE_RE = /^(phone|tablet|desktop)$/
 
 export function visitStoreConfigured(): boolean {
   return Boolean(redis())
@@ -58,7 +67,7 @@ export function cleanVisitField(value: unknown, re: RegExp, max: number): string
   return re.test(text) ? text : ''
 }
 
-export const visitPatterns = { SID_RE, ID_RE, REF_RE }
+export const visitPatterns = { SID_RE, ID_RE, REF_RE, COUNTRY_RE, CITY_RE, DEVICE_RE }
 
 export async function recordVisit(event: Event): Promise<void> {
   await redisCommand(['LPUSH', KEY, JSON.stringify(event)])
@@ -107,10 +116,16 @@ export async function listVisits(): Promise<Visit[]> {
         sections: [],
         clicks: [],
         reachedEnd: false,
+        country: '',
+        city: '',
+        device: '',
       }
       visits.set(event.sid, visit)
     }
     if (event.ref) visit.ref = event.ref
+    if (event.country) visit.country = event.country
+    if (event.city) visit.city = event.city
+    if (event.device) visit.device = event.device
     if (event.at < visit.opened) visit.opened = event.at
     if (event.at > visit.last) visit.last = event.at
     if (event.kind === 'section' && !visit.sections.includes(event.id)) {
