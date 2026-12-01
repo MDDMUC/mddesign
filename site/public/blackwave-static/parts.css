@@ -2536,9 +2536,23 @@ h1.h-rise {
   min-height: 100svh;
   justify-content: center;
   align-items: flex-start;
-  overflow: hidden;
-  background: #fff;
+  overflow: visible;
+  background: linear-gradient(to bottom, #fff 0, #f4f4f4 60vh);
   color: #010101;
+}
+
+.end__field {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60vh;
+  z-index: 0;
+  width: 100%;
+  height: calc(100% + 60vh);
+  display: block;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 60vh);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 60vh);
 }
 
 .frame--end .display {
