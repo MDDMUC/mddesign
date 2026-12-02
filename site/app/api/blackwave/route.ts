@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { notifyOpen } from '@/lib/blackwave-open'
+import { notifyOpen, visitIsOwn } from '@/lib/blackwave-open'
 import {
   claimFirstOpen,
   cleanVisitField,
@@ -31,6 +31,12 @@ export async function POST(req: Request) {
     body = (await req.json()) as typeof body
   } catch {
     return NextResponse.json({ error: 'Invalid JSON.' }, { status: 400 })
+  }
+
+  const cookie = req.headers.get('cookie') ?? ''
+  const self = cookie.split(';').some((part) => part.trim() === 'bw_self=1')
+  if (visitIsOwn(req.headers, self ? '1' : undefined)) {
+    return NextResponse.json({ ok: true })
   }
 
   const sid = cleanVisitField(body.sid, visitPatterns.SID_RE, 40)

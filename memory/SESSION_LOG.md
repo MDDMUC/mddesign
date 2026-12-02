@@ -283,3 +283,25 @@ Append-only. Newest entries at the **bottom**.
 **Open:** Confirm the dots part around the cursor on the closing screen after reload. Confirm one real visit after the visit-tracking deploy if that is still unchecked.
 
 **Next:** Friday 4 December, 10:00 CET, Peter Zeckai.
+
+---
+
+## 2026-12-02 — Session close
+
+**Focus:** Phone fit for the Blackwave scroll, then visit logging: leave this computer out, and make chapters record.
+
+**Shipped, already pushed before this close:**
+- `c93cc60` — Under 700px, body copy is 17px and headlines fit a phone. The vessel camera pulls back on a tall phone. Wider screens stay as they were.
+
+**Shipped in this close:**
+- `track.js` is loaded again. An open was being stored, and the scroll never sent a chapter, which is why unmarked rows say "Opened, no chapter yet." Those past rows cannot gain chapters.
+- A chapter counts when 40% of the screen is filled. Tall sections used to fail because the test was 40% of the section.
+- This computer is not logged. `BLACKWAVE_IGNORE_IPS` is in `site/.env.local` and on the Vercel project. It is not in git. `/blackwave?self=1` sets `bw_self` for about a year so that browser stays out when the address changes.
+
+**Checked:** `tsc --noEmit` passed after the visit change. The phone fit was not rechecked in a browser in this close.
+
+**Left untracked on purpose:** `.tmp-shots/`, Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `videos/yca/`. `.env.local` stays untracked.
+
+**Open:** After this deploy, a real visitor should show chapters. Confirm the closing dots still part around the cursor. Friday call is 4 December, 10:00 CET.
+
+**Next:** Wait for Friday. Open `/blackwave?self=1` once in any other browser that should stay off the list.

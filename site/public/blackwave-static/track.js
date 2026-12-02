@@ -1,6 +1,8 @@
-/* Records an open, each chapter that enters the viewport, and link clicks. */
+/* Records each chapter that fills enough of the screen, and link clicks.
+   The open itself is stored when /blackwave is requested. */
 (function () {
   var params = new URLSearchParams(location.search)
+  if (params.get('track') === '0') return
   var ref = (params.get('ref') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40)
   var sid = (params.get('sid') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40)
   try {
@@ -32,17 +34,23 @@
     }).catch(function () {})
   }
 
+  var skip = { close: 1, 'outlook-out': 1, places: 1 }
   var sections = document.querySelectorAll('section[id]')
   if ('IntersectionObserver' in window) {
+    /* Ratio is measured against the section, so a chapter taller than
+       the screen could never reach 0.4. Measure the visible slice instead. */
     var watch = new IntersectionObserver(
       function (entries) {
+        var view = window.innerHeight || 1
         for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting && entries[i].intersectionRatio >= 0.4) {
-            send('section', entries[i].target.id)
-          }
+          var entry = entries[i]
+          if (!entry.isIntersecting || skip[entry.target.id]) continue
+          var height = entry.boundingClientRect.height
+          var need = Math.min(height, view) * 0.4
+          if (entry.intersectionRect.height >= need) send('section', entry.target.id)
         }
       },
-      { threshold: [0.4] },
+      { threshold: [0, 0.1, 0.25, 0.4, 0.6, 0.9] },
     )
     for (var s = 0; s < sections.length; s++) watch.observe(sections[s])
   }

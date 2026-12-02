@@ -15,6 +15,23 @@ export type OpenPlace = {
 
 type HeaderSource = { get(name: string): string | null }
 
+/** This browser, or an address listed in BLACKWAVE_IGNORE_IPS. The address is not stored. */
+export function visitIsOwn(requestHeaders: HeaderSource, selfCookie: string | undefined): boolean {
+  if (selfCookie === '1') return true
+  const ignored = (process.env.BLACKWAVE_IGNORE_IPS ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
+  if (ignored.length === 0) return false
+  const forwarded =
+    requestHeaders.get('x-vercel-forwarded-for') ??
+    requestHeaders.get('x-forwarded-for') ??
+    requestHeaders.get('x-real-ip') ??
+    ''
+  const ip = forwarded.split(',')[0]?.trim() ?? ''
+  return ip !== '' && ignored.includes(ip)
+}
+
 /** Country, city, and phone / tablet / desktop. The IP address is not kept. */
 export function openPlaceFromHeaders(requestHeaders: HeaderSource): OpenPlace {
   const country = (requestHeaders.get('x-vercel-ip-country') ?? '').trim().toUpperCase()
