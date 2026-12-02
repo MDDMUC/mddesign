@@ -265,3 +265,21 @@ Append-only. Newest entries at the **bottom**.
 **Open:** Confirm one real visit after the `5514487` deploy. The application page still does not tell the visitor that the open is logged. Browser tab title still leads with UI/UX. Manwë resume test is undecided.
 
 **Next:** Open `/blackwave` after deploy and confirm the email plus one row on `/blackwave/visits`.
+
+---
+
+## 2026-12-02 — Blackwave call sheet and closing hover
+
+**Focus:** Prep the Peter Zeckai call, then restore the closing-field hover.
+
+**Shipped:**
+- Interview cue sheet at `/blackwave/interview`. The call is Friday 4 December, 10:00 CET, 30–40 minutes, Teams. The first motivation line is the why: ownership on one product, in this field. The three audiences are how the work shows up.
+- Closing canvas hover. The 1 December fade (`be55f01`) stretched `#end-field` 60vh above `#together`, and the pointer was still measured from the section, so the repel sat about one screen above the cursor. `end-field.js` now measures the pointer against the canvas.
+
+**Checked:** The cue sheet returned 200 from the local dev server. The hover change is the coordinate fix. A cursor was not driven over the page in this session.
+
+**Left untracked on purpose:** `.tmp-shots/`, Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `videos/yca/`.
+
+**Open:** Confirm the dots part around the cursor on the closing screen after reload. Confirm one real visit after the visit-tracking deploy if that is still unchecked.
+
+**Next:** Friday 4 December, 10:00 CET, Peter Zeckai.

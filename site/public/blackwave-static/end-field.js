@@ -152,7 +152,10 @@
   }
 
   function place(clientX, clientY) {
-    var rect = root.getBoundingClientRect();
+    /* The canvas starts 60vh above #together so the field can fade in.
+       Pointer space has to match the canvas, or the push sits a screen
+       above the cursor. */
+    var rect = canvas.getBoundingClientRect();
     pointer.tx = clientX - rect.left;
     pointer.ty = clientY - rect.top;
     pointer.inside =

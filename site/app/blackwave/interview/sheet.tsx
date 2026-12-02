@@ -2,7 +2,7 @@ import styles from './page.module.css'
 
 const copy = {
   en: {
-    kicker: '13:00 CET · 30–40 min · Peter Zeckai · Teams',
+    kicker: 'Friday 4 Dec · 10:00 CET · 30–40 min · Peter Zeckai · Teams',
     title: 'What he is scoring.',
     motivationTitle: 'Motivation',
     proofTitle: 'Proof',
@@ -17,8 +17,8 @@ const copy = {
     payNote: 'Do not open with 62.000 €. No speech.',
     motivation: [
       {
-        cue: 'Engineering is not enough.',
-        say: 'Customers have to understand it, candidates have to want it, and investors have to believe it. That is the work I want.',
+        cue: 'Why: ownership on one product, in this field.',
+        say: 'I have been the only designer for my own clients. I want that ownership inside one company, on one product — making it understood by customers, wanted by candidates, and believed by investors.',
       },
       {
         cue: 'Sole designer. Decks, datasheets, and a system other teams can use.',
@@ -62,7 +62,7 @@ const copy = {
     ],
   },
   de: {
-    kicker: '13:00 CET · 30–40 Min · Peter Zeckai · Teams',
+    kicker: 'Freitag 4. Dez · 10:00 CET · 30–40 Min · Peter Zeckai · Teams',
     title: 'Worauf er achtet.',
     motivationTitle: 'Motivation',
     proofTitle: 'Beweis',
@@ -77,8 +77,8 @@ const copy = {
     payNote: 'Nicht mit 62.000 € anfangen. Keine Rede.',
     motivation: [
       {
-        cue: 'Engineering allein reicht nicht.',
-        say: 'Kunden müssen es verstehen, Bewerber müssen es wollen, und Investoren müssen es glauben. Das ist die Arbeit, die ich machen will.',
+        cue: 'Warum: diese Verantwortung in einer Firma, in diesem Feld.',
+        say: 'Ich war der einzige Designer für meine eigenen Kunden. Diese Verantwortung will ich in einer Firma, an einem Produkt — damit Kunden es verstehen, Bewerber es wollen und Investoren es glauben.',
       },
       {
         cue: 'Alleiniger Designer. Decks, Datenblätter und ein System, das andere nutzen können.',
