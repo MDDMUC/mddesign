@@ -1094,7 +1094,7 @@ function apply(state) {
   root.quaternion.setFromAxisAngle(windAxis, state.yaw || 0);
   if (state.idle) root.rotateY(state.idle);
   const lift = beatEl ? 0 : 0.35 + (state.spread || 0) * 0.45;
-  const dist = state.pos[2] + lift;
+  const dist = (state.pos[2] + lift) * phonePullback();
   const phase = domePhase(state.form || 0);
   backFill.intensity = phase.reveal > 0.08 && phase.grow < 0.35 ? 1.6 : 0;
   const tilt = smooth(Math.min(1, Math.max(0, (phase.rise - 0.18) / 0.82)));
@@ -2422,6 +2422,16 @@ function loadFalcon() {
   });
 }
 
+/* Portrait phones see a much narrower horizontal frame at fov 32.
+   Pull the camera back so the vessel stays inside the screen.
+   Desktop and landscape widths keep the tuned distance. */
+function phonePullback() {
+  if (window.innerWidth > 700) return 1;
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  if (aspect >= 0.9) return 1;
+  return Math.min(1.72, 0.9 / aspect);
+}
+
 function outlookProgress() {
   const sat = document.getElementById("outlook-sat");
   const pad = document.getElementById("outlook-pad");
@@ -2556,6 +2566,7 @@ function poseOutlook(u) {
   outlookCam.copy(new THREE.Vector3(0, 0, 7.1)).lerp(satCam, marry);
   if (zoom > 0) outlookCam.lerp(followCam, zoom);
   if (wide > 0) outlookCam.lerp(wideCamPos, wide);
+  else outlookCam.multiplyScalar(phonePullback());
   camera.position.copy(outlookCam);
   camera.lookAt(look);
   const satCopy = document.querySelector("#outlook-sat .sat-copy");
