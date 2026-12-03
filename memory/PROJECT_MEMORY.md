@@ -86,6 +86,10 @@ In-repo memory + Grok workspace dual-write. Skills in `.grok/skills/`. Design cr
 
 Do not populate root `agents/`, `tickets/`, `workflow/`, `content/` unless Martin asks. Prior multi-agent flow got in the way.
 
+## Blackwave portrait (locked 2026-12-03)
+
+The About bust is the Martin 3D Test cage, baked to `site/public/blackwave-static/assets/martin-portrait-test.glb`. Black lines, no texture, uniform scale, fitted over `martin-cutout.png`. Scroll animation is unchanged. On a portrait frame the bust sits right of the greeting and uses less of the width. Do not restore `martin-portrait-wire-fit.glb`. Do not sculpt the mesh.
+
 ## Anime.js (noted 2026-12-03, not installed)
 
 Martin asked to learn [animejs.com](https://animejs.com/) for later animation work. Do not add the dependency until he asks. It is a new library, so it also needs his confirmation under the existing rule.

@@ -1303,7 +1303,7 @@ const meshMat = new THREE.ShaderMaterial({
     "void main() {",
     "  float reveal = clamp((uDraw - vBirth) / 0.58, 0.0, 1.0);",
     "  if (uDraw <= 0.001 || vAlong > reveal) discard;",
-    "  gl_FragColor = vec4(0.102, 0.102, 0.102, uOpacity);",
+    "  gl_FragColor = vec4(0.0, 0.0, 0.0, uOpacity);",
     "}",
   ].join("\n"),
 });
@@ -1311,8 +1311,8 @@ const globeMat = new THREE.LineBasicMaterial({ color: 0xd0d0d0, transparent: tru
 const landMat = new THREE.LineBasicMaterial({ color: 0x1a1a1a, transparent: true, depthTest: true, depthWrite: false });
 const globeFillMat = new THREE.MeshBasicMaterial({ color: 0xfafafa, transparent: true, depthWrite: true });
 const EYE_GLOBE = 0.04;
-const eyeLocal = new THREE.Vector3(0.0402, 0.2450, 0.1937);
-const eyeCamLocal = new THREE.Vector3(0.0522, 0.2530, 0.3337);
+const eyeLocal = new THREE.Vector3(0.0577, 0.2354, 0.2240);
+const eyeCamLocal = new THREE.Vector3(0.0697, 0.2434, 0.3640);
 const headLocal = new THREE.Vector3(0.04, 0.30, 0.11);
 let headRadius = 0.2;
 const eyeW = new THREE.Vector3();
@@ -1606,10 +1606,15 @@ function matchFrame() {
   const tanH = tanV * aspect;
   const halfW = 0.473;
   const halfH = 0.5;
-  const dist = Math.max(halfH / (tanV * 0.76), halfW / (tanH * 0.42));
+  const wide = aspect > 1.05;
+  // On a phone the bust shares the row with the greeting, so it takes
+  // less of the width and sits to the right of that type.
+  const fitW = wide ? 0.42 : 0.24;
+  const fitH = wide ? 0.76 : 0.62;
+  const dist = Math.max(halfH / (tanV * fitH), halfW / (tanH * fitW));
   const ndcHalf = halfW / (dist * tanH);
   const limit = Math.max(0, 1 - 0.04 - ndcHalf);
-  let centerNdc = aspect > 1.05 ? 0.3 : 0;
+  let centerNdc = wide ? 0.3 : 0.36;
   centerNdc = Math.max(-limit, Math.min(limit, centerNdc));
   const x = centerNdc * dist * tanH;
   // Drop the bust so the front of the torso meets the bottom of the screen.
@@ -1892,7 +1897,7 @@ function dressLines(geo) {
 }
 
 if (atlasRenderer) {
-  new GLTFLoader().load("assets/martin-portrait-wire-fit.glb?v=132", (gltf) => {
+  new GLTFLoader().load("assets/martin-portrait-test.glb?v=1", (gltf) => {
     markAsset("portrait");
     const root = gltf.scene;
     // This file is already in the bust's unit space, and it hangs below the
