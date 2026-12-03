@@ -54,9 +54,9 @@ if (headline && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   const caret = document.createElement("span");
   caret.className = "hello__caret";
   caret.setAttribute("aria-hidden", "true");
-  const typeStart = performance.now() + 3000;
   const perChar = 110;
   let shown = 0;
+  let typeStart = 0;
   function typeFrame(now) {
     const due = Math.max(0, Math.min(sequence.length, Math.floor((now - typeStart) / perChar)));
     while (shown < due) {
@@ -76,5 +76,13 @@ if (headline && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
     }
     requestAnimationFrame(typeFrame);
   }
-  requestAnimationFrame(typeFrame);
+  function begin() {
+    typeStart = performance.now() + 480;
+    requestAnimationFrame(typeFrame);
+  }
+  if (document.documentElement.classList.contains("is-booting")) {
+    window.addEventListener("bw-live", begin, { once: true });
+  } else {
+    begin();
+  }
 }

@@ -13,6 +13,8 @@ html {
   background: var(--bg);
   color: var(--ink);
   overflow-x: clip;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -31,6 +33,138 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+.boot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: var(--rail);
+  z-index: 15;
+  background: var(--color-ground);
+  color: var(--color-white);
+}
+
+.boot.is-out {
+  opacity: 0;
+  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.boot__mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.boot__mark,
+.boot__who,
+.boot__meter,
+.boot__tick {
+  z-index: 1;
+}
+
+.boot__mark,
+.boot__who,
+.boot__row {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.boot__mark {
+  position: absolute;
+  top: calc(var(--pad) + 1rem + env(safe-area-inset-top, 0px));
+  left: calc(var(--pad) + 1rem + env(safe-area-inset-left, 0px));
+  font-size: 0.75rem;
+}
+
+.boot__who {
+  position: absolute;
+  top: calc(var(--pad) + 2.45rem + env(safe-area-inset-top, 0px));
+  left: calc(var(--pad) + 1rem + env(safe-area-inset-left, 0px));
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--color-gray);
+}
+
+.boot__meter {
+  position: absolute;
+  left: calc(var(--pad) + 1rem + env(safe-area-inset-left, 0px));
+  right: calc(var(--pad) + 1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--pad) + 1.15rem + env(safe-area-inset-bottom, 0px));
+}
+
+.boot__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--color-gray);
+}
+
+.boot__track {
+  position: relative;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.boot__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.boot__tick {
+  position: absolute;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 0 solid rgba(255, 255, 255, 0.55);
+}
+
+.boot__tick--nw { top: calc(var(--pad) + env(safe-area-inset-top, 0px)); left: calc(var(--pad) + env(safe-area-inset-left, 0px)); border-top-width: 1px; border-left-width: 1px; }
+.boot__tick--ne { top: calc(var(--pad) + env(safe-area-inset-top, 0px)); right: calc(var(--pad) + env(safe-area-inset-right, 0px)); border-top-width: 1px; border-right-width: 1px; }
+.boot__tick--sw { bottom: calc(var(--pad) + env(safe-area-inset-bottom, 0px)); left: calc(var(--pad) + env(safe-area-inset-left, 0px)); border-bottom-width: 1px; border-left-width: 1px; }
+.boot__tick--se { bottom: calc(var(--pad) + env(safe-area-inset-bottom, 0px)); right: calc(var(--pad) + env(safe-area-inset-right, 0px)); border-bottom-width: 1px; border-right-width: 1px; }
+
+@media (max-width: 700px) {
+  .boot {
+    right: 0;
+  }
+
+  .boot__mark,
+  .boot__who {
+    left: calc(var(--pad) + env(safe-area-inset-left, 0px));
+  }
+
+  .boot__mark {
+    top: calc(var(--pad) + 0.35rem + env(safe-area-inset-top, 0px));
+  }
+
+  .boot__who {
+    top: calc(var(--pad) + 1.7rem + env(safe-area-inset-top, 0px));
+  }
+
+  .boot__meter {
+    left: calc(var(--pad) + env(safe-area-inset-left, 0px));
+    right: calc(var(--pad) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--pad) + 0.35rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot.is-out {
+    transition: none;
+  }
 }
 
 /* ── frame ─────────────────────────────────────────── */

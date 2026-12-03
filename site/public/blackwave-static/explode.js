@@ -2,6 +2,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "https://unpkg.com/three@0.170.0/examples/jsm/loaders/GLTFLoader.js";
 import { landRings } from "./assets/land.js";
 
+function markAsset(name) {
+  window.dispatchEvent(new CustomEvent("bw-asset", { detail: name }));
+}
+
 const D = Math.PI / 180;
 // End-on yaw. 45° of this turn is the three-quarter view; the section rings sit as a circle at 90°.
 const endOn = Math.PI / 2;
@@ -681,6 +685,7 @@ cadGroup.add(sealL, sealR);
 root.add(cadGroup);
 
 new GLTFLoader().load("assets/copv-15l.glb", (gltf) => {
+  markAsset("copv");
   let geo = null;
   gltf.scene.traverse((obj) => {
     if (!geo && obj.isMesh) geo = obj.geometry;
@@ -782,7 +787,7 @@ new GLTFLoader().load("assets/copv-15l.glb", (gltf) => {
   cadWrap.frustumCulled = cadWrapTop.frustumCulled = false;
   cadGroup.add(cadBody, cadWhole, cadWrap, cadWrapTop);
   cadReady = true;
-});
+}, undefined, function () { markAsset("copv"); });
 
 function smooth(u) {
   return u * u * (3 - 2 * u);
@@ -1888,6 +1893,7 @@ function dressLines(geo) {
 
 if (atlasRenderer) {
   new GLTFLoader().load("assets/martin-portrait-wire-fit.glb?v=132", (gltf) => {
+    markAsset("portrait");
     const root = gltf.scene;
     // This file is already in the bust's unit space, and it hangs below the
     // original box so the sweater can reach the photograph. Centering it
@@ -1949,7 +1955,7 @@ if (atlasRenderer) {
       headRadius = dist[Math.floor(dist.length * 0.72)] || headRadius;
     }
     bustReady = true;
-  });
+  }, undefined, function () { markAsset("portrait"); });
   resizeAtlas();
 }
 
@@ -2419,8 +2425,10 @@ function loadFalcon() {
     falconWire = lines;
     falconRig.add(model, lines);
     falconReady = true;
-  });
+    markAsset("falcon");
+  }, undefined, function () { markAsset("falcon"); });
 }
+loadFalcon();
 
 /* Portrait phones see a much narrower horizontal frame at fov 32.
    Pull the camera back so the vessel stays inside the screen.

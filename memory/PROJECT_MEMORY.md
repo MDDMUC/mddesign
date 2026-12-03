@@ -85,3 +85,11 @@ Treat **live `site/` as what ships**. Update BRIEF/SYSTEM/CLAUDE/colophon when a
 In-repo memory + Grok workspace dual-write. Skills in `.grok/skills/`. Design critic at `.grok/agents/design-critic.md` (Claude copy also at `.claude/agents/design-critic.md`).
 
 Do not populate root `agents/`, `tickets/`, `workflow/`, `content/` unless Martin asks. Prior multi-agent flow got in the way.
+
+## Anime.js (noted 2026-12-03, not installed)
+
+Martin asked to learn [animejs.com](https://animejs.com/) for later animation work. Do not add the dependency until he asks. It is a new library, so it also needs his confirmation under the existing rule.
+
+Anime.js (package `animejs`, current release **5.0.0**, 2026-12-01) is a modular animation engine plus a visual editor. Import named functions (`animate`, `createTimeline`, `stagger`, `onScroll`, `splitText`). The old `import anime from 'animejs'` is v3 and is wrong. Docs: https://animejs.com/documentation. Editor: https://animejs.com/editor.
+
+Useful later, in this order: one timeline for a loader handoff (count, fade, then type); `splitText` for line and character reveals; `onScroll({ sync: true })` for scrubbed one-scroll beats; SVG draw, morph, and motion path for diagrams; the Three.js adapter (`animejs/adapters/three`) for mesh spin and material fades. `createScope` can retarget a move for portrait. Import only the modules a page uses. Keep `prefers-reduced-motion`. v5 makes `duration` read-only (use `stretch()`), and a newer animation replaces an older one on the same property.

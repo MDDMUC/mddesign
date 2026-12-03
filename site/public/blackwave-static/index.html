@@ -2,13 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Martin Drexler — Senior Brand Designer</title>
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="tokens.css?v=3" />
-  <link rel="stylesheet" href="parts.css?v=229" />
+  <link rel="stylesheet" href="parts.css?v=234" />
+  <script>
+    document.documentElement.classList.add("is-booting");
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
 </head>
 <body>
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <canvas class="boot__mesh" id="boot-mark-view" aria-hidden="true"></canvas>
+    <span class="boot__tick boot__tick--nw" aria-hidden="true"></span>
+    <span class="boot__tick boot__tick--ne" aria-hidden="true"></span>
+    <span class="boot__tick boot__tick--sw" aria-hidden="true"></span>
+    <span class="boot__tick boot__tick--se" aria-hidden="true"></span>
+    <p class="boot__mark">Blackwave</p>
+    <p class="boot__who">Martin Drexler</p>
+    <div class="boot__meter">
+      <p class="boot__row"><span id="boot-label">Preparing</span><span id="boot-pct">00</span></p>
+      <div class="boot__track" aria-hidden="true"><span class="boot__bar" id="boot-bar"></span></div>
+    </div>
+  </div>
   <nav class="index" aria-label="Chapters">
     <span class="index__label">Black Wave <span class="index__x">X</span> Martin Drexler</span>
     <a href="#open" aria-label="01"></a>
@@ -1251,11 +1268,185 @@
       }
     }
   </script>
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var boot = document.getElementById("boot");
+      var index = document.querySelector(".index");
+      if (index) index.setAttribute("inert", "");
+      var bar = document.getElementById("boot-bar");
+      var pct = document.getElementById("boot-pct");
+      var label = document.getElementById("boot-label");
+      var jobs = [];
+      var released = false;
+      var shown = 0;
+      // Temporary test hold. The local load finishes too fast to see the screen.
+      var TEST_HOLD = 5000;
+      var startedAt = Date.now();
+
+      function job(weight) {
+        var state = { weight: weight, value: 0 };
+        jobs.push(state);
+        return {
+          set: function (value) { state.value = value; paint(); },
+          done: function () { state.value = 1; paint(); maybe(); }
+        };
+      }
+
+      function fraction() {
+        var got = 0;
+        var all = 0;
+        for (var i = 0; i < jobs.length; i++) {
+          all += jobs[i].weight;
+          got += jobs[i].weight * jobs[i].value;
+        }
+        return all ? got / all : 0;
+      }
+
+      function paint() {
+        var timed = Math.min(1, (Date.now() - startedAt) / TEST_HOLD);
+        var next = released ? 1 : Math.min(fraction(), timed);
+        if (next < shown) next = shown;
+        shown = next;
+        var n = Math.round(next * 100);
+        if (bar) bar.style.transform = "scaleX(" + next.toFixed(4) + ")";
+        if (pct) pct.textContent = (n < 10 ? "0" : "") + n;
+        if (label && !released) {
+          label.textContent = next < 0.34 ? "Type" : next < 0.7 ? "Imagery" : "Models";
+        }
+      }
+
+      function live() {
+        html.classList.remove("is-booting");
+        if (index) index.removeAttribute("inert");
+        window.dispatchEvent(new Event("bw-live"));
+      }
+
+      window.addEventListener("scroll", function () {
+        if (html.classList.contains("is-booting")) window.scrollTo(0, 0);
+      }, { passive: true });
+      function blockWheel(event) { if (html.classList.contains("is-booting")) event.preventDefault(); }
+      function blockKey(event) {
+        if (!html.classList.contains("is-booting")) return;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "PageDown" || event.key === "PageUp" || event.key === " " || event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+        }
+      }
+      window.addEventListener("wheel", blockWheel, { passive: false });
+      window.addEventListener("touchmove", blockWheel, { passive: false });
+      window.addEventListener("keydown", blockKey);
+
+      function release() {
+        if (released) return;
+        var wait = TEST_HOLD - (Date.now() - startedAt);
+        if (wait > 0) {
+          window.setTimeout(release, wait);
+          return;
+        }
+        released = true;
+        window.scrollTo(0, 0);
+        shown = 1;
+        paint();
+        if (label) label.textContent = "Ready";
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.setTimeout(function () {
+          if (!boot) {
+            live();
+            return;
+          }
+          if (reduce) {
+            boot.remove();
+            live();
+            return;
+          }
+          boot.classList.add("is-out");
+          var finished = false;
+          function clear(event) {
+            if (event && event.propertyName && event.propertyName !== "opacity") return;
+            if (finished) return;
+            finished = true;
+            boot.remove();
+            live();
+          }
+          boot.addEventListener("transitionend", clear);
+          window.setTimeout(function () { clear(); }, 1400);
+        }, reduce ? 0 : 460);
+      }
+
+      function maybe() {
+        for (var i = 0; i < jobs.length; i++) {
+          if (jobs[i].value < 1) return;
+        }
+        release();
+      }
+
+      var page = job(4);
+      if (document.readyState === "complete") page.done();
+      else window.addEventListener("load", function () { page.done(); });
+
+      var type = job(2);
+      if (label) label.textContent = "Type";
+      var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      fonts.then(function () { type.done(); }, function () { type.done(); });
+
+      var images = document.images;
+      if (!images.length) {
+        job(1).done();
+      } else if (label) {
+        label.textContent = "Imagery";
+      }
+      for (var i = 0; i < images.length; i++) {
+        (function (img) {
+          var piece = job(1);
+          img.loading = "eager";
+          function finish() { piece.done(); }
+          if (img.complete && img.naturalWidth > 0) finish();
+          else {
+            img.addEventListener("load", finish);
+            img.addEventListener("error", finish);
+            var src = img.getAttribute("src");
+            if (src && img.complete) img.src = src;
+          }
+        })(images[i]);
+      }
+
+      var films = document.querySelectorAll("video");
+      for (var v = 0; v < films.length; v++) {
+        (function (film) {
+          var piece = job(6);
+          film.preload = "auto";
+          if (film.readyState >= 3) piece.done();
+          else {
+            film.addEventListener("canplay", function () { piece.done(); });
+            film.addEventListener("error", function () { piece.done(); });
+            try { film.load(); } catch (err) { piece.done(); }
+          }
+        })(films[v]);
+      }
+
+      var models = { copv: job(14), falcon: job(10) };
+      if (document.getElementById("atlas")) models.portrait = job(10);
+      window.addEventListener("bw-asset", function (event) {
+        var piece = models[event.detail];
+        if (!piece) return;
+        if (label && !released) label.textContent = "Models";
+        piece.done();
+      });
+
+      window.setTimeout(release, 24000);
+      (function frame() {
+        if (released) return;
+        paint();
+        requestAnimationFrame(frame);
+      })();
+    })();
+  </script>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="smoke.js?v=28"></script>
-  <script type="module" src="explode.js?v=239"></script>
+  <script type="module" src="boot-mark.js?v=8"></script>
+  <script type="module" src="smoke.js?v=29"></script>
+  <script type="module" src="explode.js?v=240"></script>
   <script src="end-field.js?v=3"></script>
   <script src="track.js?v=4"></script>
 </body>
