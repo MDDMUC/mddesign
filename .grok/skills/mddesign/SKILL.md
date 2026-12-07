@@ -24,6 +24,7 @@ description: >
    - Live vs spec drift that would bite this session
    - Exact next action (from handoff, unless Martin already named a task)
 5. Route:
+   - Interview portfolio one-scroll → `/mddesign-presentation`
    - New page / section / type / motion / chrome → `/mddesign-design`
    - Case-study page, vignette, photography → `/mddesign-case-study`
    - Bug, form, build, scoped code → `/mddesign-code`

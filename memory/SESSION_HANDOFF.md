@@ -2,39 +2,34 @@
 
 > Rewrite this whole file at session end. Next session reads this first after the protocol.
 
-**Last updated:** 2026-12-02
-**Session:** Closed after the phone fit (`c93cc60`) and the visit-log fix. The call is Friday.
+**Last updated:** 2026-12-07
+**Session:** YCA interview deck built and set to ship at `/presentation/yca/`.
 
 ---
 
 ## Current focus
 
-1. **Blackwave call** — Friday 4 December 2026, 10:00 CET, 30–40 minutes, Peter Zeckai, Teams. Cue sheet: `/blackwave/interview` (German: `?lang=de`). First line is the why: sole-designer ownership on one product, in this field. Customers, candidates, and investors are how the work shows up. Do not open with pay, unemployment duration, GHOSTSignal, or a return to the U.S.
-2. **Blackwave visits** — opening `/blackwave` stores the visit (`bw_sid`, country, city, device, no IP). `track.js` on the static page adds chapters and clicks on that same session. A chapter counts when 40% of the screen is filled. This computer is skipped via `BLACKWAVE_IGNORE_IPS` (Vercel production and `site/.env.local`, not in git) and via the `bw_self` cookie from `/blackwave?self=1`. First open in a session still emails `MAIL_TO`. List: https://martindrexler.com/blackwave/visits (password, then 30 days). Rows from before this fix that say "Opened, no chapter yet" cannot be repaired.
-3. **Phone scroll** — under 700px, body copy is 17px and the vessel camera pulls back. No second mobile page. Desktop is unchanged.
-4. **Closing field** — pointer space is the canvas (`end-field.js?v=3`).
-5. **Homepage hero** — H1 is `Designer`. Subline is `brand · product · systems · UI/UX` in `site/data/home.ts`. The browser tab title still says `Designer · UI/UX, brand, product systems`.
-6. **`/studio` Index** — award name and repeated marks. Years stay in the data and are not rendered.
+1. **Interview deck** — `https://martindrexler.com/presentation/yca/` once this deploy is live. Local: `http://localhost:3010/presentation/yca/` (port 3000 is Ghostsignal). Source: `site/public/presentation/yca/`. Styles cache-bust with `presentation.css?v=` in `index.html`.
+2. **Slide order (23):** Welcome, Overview, YCA plate, Ignite the Olympic Spirit, My starting point, Scaling and IOC, 25 cities, So how did we do it?, gold Carry the Torch, Carry the Torch photos, Audiences, Strategy, museum plate, schools, curriculum, course material, each week, the room, graduation, film, pencil, people, origin.
+3. **Film** — the UI/UX portfolio screen. Clicking the player opens `https://vimeo.com/444288343` in a new tab.
+4. **Blackwave** — still the application one-scroll. Do not restyle it from this deck. Visit log and Friday call notes stay in the 2026-12-02 log.
 
 ---
 
 ## Blockers / watchouts
 
-- Do **not** commit `videos/yca/yca-impact.mp4` (~198MB); YCA uses Vimeo.
-- Soft PDF station/Keller rasters — need native masters.
-- Photography pipeline open (BRIEF §6).
-- `design/exports/` gitignored.
-- Local only: `MartinDrexler-Resume-manwe-test.pdf` — decide keep/kill before shipping.
-- Do not commit `.env.local`. Do not print `BLACKWAVE_READ_KEY`, `BLACKWAVE_IGNORE_IPS`, or the Redis token into the repo.
-- The visit-list password lives in `site/app/blackwave/visits/page.tsx`. It keeps casual visitors out. It is not a secret from anyone who can read the repo.
-- The application page does not tell the visitor that an open is logged.
+- Do not commit `site/public/videos/yca/` (the large local file). The deck uses Vimeo.
+- 2022 on the chart is `XXX schools` and `XXX students`. The 1.25 million+ reach stays.
+- Effra is named in CSS and is not installed. Fallback is Avenir Next, Century Gothic, Trebuchet MS.
+- Third overview tile is empty. Planetarie is the second mark only.
+- `team/site.jpg` is the construction-site group. It is off the people slide and still an overlay on the cities map.
+- Gold headlines in a headless screenshot often look pale because the line-rise is frozen. Check in a real browser.
+- Do not commit `.env.local`.
 
 ---
 
-## Exact next steps (next session)
+## Exact next steps
 
-1. After this deploy, confirm one outside visit records chapters. Open `/blackwave?self=1` on any other browser that should stay off the list.
-2. Friday 4 December, 10:00 CET: the cue sheet is the glance page.
-3. Reload `/blackwave` and confirm the closing dots part around the cursor, if that look is still open.
-4. Visual QA of `/` and `/studio` only if Martin asks. Match the tab title to the hero only if he asks.
-5. Decide the Manwë-on-CV test (promote into the real resume or delete the local PDF).
+1. Confirm `https://martindrexler.com/presentation/yca/` returns the deck after the Vercel deploy.
+2. Fill the third overview tile when Martin names the piece.
+3. Swap any starting-point icon if he wants a different mark from `F:\WORK\HAIMISH\YCA\Icons\svg`.

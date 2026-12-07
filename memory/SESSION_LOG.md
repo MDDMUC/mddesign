@@ -305,3 +305,17 @@ Append-only. Newest entries at the **bottom**.
 **Open:** After this deploy, a real visitor should show chapters. Confirm the closing dots still part around the cursor. Friday call is 4 December, 10:00 CET.
 
 **Next:** Wait for Friday. Open `/blackwave?self=1` once in any other browser that should stay off the list.
+
+---
+
+## 2026-12-07 — YCA interview deck
+
+**Focus:** Build the interview deck and put it on the live site.
+
+**Shipped:** `site/public/presentation/yca/` at `/presentation/yca/`. 23 slides. Welcome and overview stay in the Blackwave look. Every YCA slide uses `data-theme="yca"`. Gold stripe is off on My starting point, the gold Carry the Torch card, the museum plate, and the film page.
+
+**Order that matters:** Scaling and IOC, then 25 cities in 17 countries. Then So how did we do it? (two diamonds: Tell the story, Identify the audiences), the gold Carry the Torch card, the Shreya and Atharva photos, Audiences, Strategy. Curriculum is Journey to Excellence plus the workbook mock-up. The film page is the UI/UX portfolio screen. The play control opens `https://vimeo.com/444288343`.
+
+**Left out of the commit on purpose:** `site/app/page.tsx`, `site/public/videos/yca/`, the Manwë resume PDF, `martin-3d`, and other local experiments.
+
+**Open:** Third overview tile is empty. Planetarie branding is not applied. Effra is not installed. 2022 schools and students stay XXX.

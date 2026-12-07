@@ -37,6 +37,7 @@ Also `memory_search` for "mddesign" when memory tools are available.
 |------|-------|----------------|
 | Orient / status / "what next" | `/mddesign` | handoff, PROJECT_MEMORY, CLAUDE.md |
 | New page, section, layout, type, motion, chrome | `/mddesign-design` | BRIEF, SYSTEM.md, `site/styles/tokens.css` |
+| Interview portfolio one-scroll (Blackwave look) | `/mddesign-presentation` | `site/public/blackwave-static/tokens.css`, `parts.css`, `index.html` |
 | Case-study page or vignette | `/mddesign-case-study` | SYSTEM.md §14.9, `CaseStudy.module.css` |
 | Scoped code / bugfix / form / build | `/mddesign-code` | `site/` neighboring files |
 | Design review | `/mddesign-critique` | BRIEF + tokens + the change |
