@@ -3,29 +3,31 @@
 > Rewrite this whole file at session end. Next session reads this first after the protocol.
 
 **Last updated:** 2026-12-08
-**Session:** Paused. YCA interview deck edits are committed and pushed to `main`.
+**Session:** Closed. Combined YCA + Planetarie interview deck logged for commit and push to `main`.
 
 ---
 
 ## Current focus
 
-1. **Interview deck** — `https://martindrexler.com/presentation/yca/`. Local: `http://127.0.0.1:3010/presentation/yca/` (port 3000 is Ghostsignal). Source: `site/public/presentation/yca/`. Styles cache-bust with `presentation.css?v=` in `index.html` (last used `v=158`).
-2. **Slide order (24):** Welcome, Overview (“Portfolio / Deep Dive.”), YCA plate, Ignite the Olympic Spirit, The starting point (photos + 2019), The starting point (tiles), The people of YCA, Scaling and IOC, 25 cities, Harris, So how did we do it?, Carry the Torch photos, gold Carry the Torch + torch animation, Audiences, Strategy, The curriculum, The schools (photo collage), Course material, Each week, The room, Graduation, The film, The pencil, What YCA is.
-3. **Film** — clicking the player opens `https://vimeo.com/444288343` in a new tab.
-4. **Blackwave** — still the application one-scroll. Do not restyle it from this deck.
+1. **Interview deck** — one sequence at `https://martindrexler.com/presentation/yca/` (`#s=` is 1-indexed, **38 slides**). Local: `http://127.0.0.1:3010/presentation/yca/` (`python -m http.server 3010` from `site/public`; port 3000 is Ghostsignal).
+2. **Files** — `site/public/presentation/yca/index.html` is the combined deck. YCA sheet: `presentation.css?v=217` (do not restyle YCA to fix Planetarie). Planetarie sheet: `/presentation/planetarie/presentation.css?v=60`, loaded after YCA, scoped with `[data-theme="planetarie"]` and **no space** before the slide class. Standalone mirror: `site/public/presentation/planetarie/index.html` (relative `img/` paths, same `?v=60`).
+3. **Planetarie order (23–38):** welcome + badges, category + Pioneer logo, Water only, The difference, Values first, The sessions, The system, field plate, Med-tech, Trial and error (32), Direct to consumer (33), Direct to athlete (34), Aha moment (35), The campaigns (36), The outcome (37), close (38). Page 30 is the gray field plate.
+4. **Film** — clicking the player opens `https://vimeo.com/444288343` in a new tab.
+5. **Blackwave** — still the application one-scroll. Do not restyle it from this deck. Do not edit `/work/planetarie`.
 
 ---
 
 ## What changed this sitting
 
-- Page 4 museum background is the larger Jason O’Rear frame (`strategy/museum-arup.jpg`), no longer blown past the slide.
-- Starting-point collage is two slides. Page 5 is photos plus the seal and the year 2019. Page 6 is the challenge tiles.
-- People slide is position 7: Harris, Jeremy Reeves, Martin Drexler, Tad Vannaman, Donna Nelson.
-- Harris slide: campus at 15% opacity, portrait and IOA mark, headline “Harris.”
-- “So how did we do it?” is two bold lines. The torch animation lives on the gold Carry the Torch card.
-- Carry the Torch photos: six stills, no subhead, 3×2.
-- Curriculum (page 16) keeps the journey diagram and workbook, with a short body about choosing a subject and practicing speaking in a group.
-- Schools (page 17): eight-photo overlapping collage. Innovation Event card is off. Tiles are gone. The one-line sub remains.
+- Removed four Planetarie slides (range, people/proof, shop/site, in market). Pager is 38.
+- Page 32 Trial and error: lab left, bottle and pouch stacked right, full frames, 66vh.
+- Page 33: seven marble stills plus Muscle Rub stick. Colorful DTC set is unused.
+- Page 34: Recover Fast and Drink Additive are the two largest cells; equal 0.55rem gap; cover.
+- Page 35: eight-image aspect-fit collage (recover, K-9, month, Chris, kit, infusion, desk clinician, standing clinician). Equal gaps. No letterbox, no clip.
+- Page 36 campaigns: flex grid, contain, nothing clipped at the bottom.
+- Page 37 right image is `outcome-awards.jpg`.
+- Type is Futura PT on Planetarie only. Pager: `.stage[data-theme="planetarie"] .pager`.
+- Fit rule when Martin rejects bars and crops: size the row from the image aspects (`height: 100%; width: auto`). Do not use `object-fit: contain` inside a stretched cell. Specificity: `[data-theme="planetarie"] .aha figure` beats a later two-class rule. Bump `?v=` in **both** index files.
 
 ---
 
@@ -43,5 +45,6 @@
 
 ## Exact next steps
 
-1. Confirm `https://martindrexler.com/presentation/yca/#s=17` shows the schools collage after Vercel finishes.
+1. Open `https://martindrexler.com/presentation/yca/#s=35` after Vercel and hard-refresh so `presentation.css?v=60` loads.
 2. Fill the third overview tile when Martin names the piece.
+3. 2022 on the YCA chart stays `XXX schools` and `XXX students`.

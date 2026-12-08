@@ -1,0 +1,1026 @@
+@font-face {
+  font-family: "Futura PT";
+  src: url("fonts/FuturaPTBook.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura PT";
+  src: url("fonts/FuturaPTMedium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura PT";
+  src: url("fonts/FuturaPTDemi.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura PT";
+  src: url("fonts/FuturaPTBold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Sampled from the colour page. Printed hexes on that page repeat #22b573 for both hues. */
+  --ink: #58595b;
+  --blue: #27a9e1;
+  --green: #21b575;
+  --blue-2: #51b9e6;
+  --green-2: #4cc390;
+  --gray-bar: #e6e7e8;
+  --fs-display: 70px;
+  --fs-subhead: 50px;
+  --fs-statement: 40px;
+  --fs-body: 25px;
+  --content-left: 8vw;
+  --content-right: 6vw;
+}
+
+[data-theme="planetarie"] html,
+[data-theme="planetarie"] body {
+  height: 100%;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Futura PT", "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  font-weight: 400;
+}
+
+[data-theme="planetarie"] body {
+  overflow: hidden;
+}
+
+[data-theme="planetarie"] .stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  overflow: hidden;
+}
+
+[data-theme="planetarie"].slide {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 9vh var(--content-right) 8vh var(--content-left);
+  opacity: 0;
+  visibility: hidden;
+}
+
+[data-theme="planetarie"].slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+[data-theme="planetarie"] {
+  font-family: "Futura PT", "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+}
+
+[data-theme="planetarie"] .kicker {
+  margin: 0 0 1.4rem;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-theme="planetarie"] .display {
+  font-family: "Futura PT", "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  margin: 0;
+  max-width: 16ch;
+  font-weight: 700;
+  font-size: var(--fs-display);
+  letter-spacing: 0;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+[data-theme="planetarie"] .display--wide {
+  max-width: none;
+  white-space: nowrap;
+}
+
+[data-theme="planetarie"] .h-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+[data-theme="planetarie"] .h-line__in {
+  display: block;
+  transform: translateY(110%);
+}
+
+[data-theme="planetarie"] .is-on .h-line__in {
+  animation: line-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes line-in {
+  to { transform: translateY(0); }
+}
+
+[data-theme="planetarie"] .sub {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  color: var(--ink);
+  font-size: var(--fs-statement);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+[data-theme="planetarie"] .sub--tight {
+  margin-top: 0.9rem;
+  max-width: 40rem;
+}
+
+[data-theme="planetarie"] .year {
+  position: absolute;
+  right: var(--content-right);
+  bottom: 8vh;
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--fs-display);
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--green);
+}
+
+.stage[data-theme="planetarie"] .pager {
+  position: absolute;
+  z-index: 6;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  margin: 0;
+  color: #58595b;
+  font-family: "Futura PT", "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="planetarie"].slide--pla-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  padding: 0;
+}
+
+[data-theme="planetarie"] .welcome-mark {
+  width: min(28vw, 18rem);
+  height: auto;
+}
+
+[data-theme="planetarie"] .welcome-badges {
+  width: 500px;
+  height: auto;
+}
+
+[data-theme="planetarie"] .old-mark {
+  margin: 2.6vh 0 0;
+  width: min(20.8vw, 16rem);
+}
+
+[data-theme="planetarie"] .old-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-theme="planetarie"] .points {
+  list-style: none;
+  margin: 7vh 0 0;
+  padding: 0;
+  max-width: none;
+}
+
+[data-theme="planetarie"] .points li::before {
+  content: none;
+}
+
+[data-theme="planetarie"] .points li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(88, 89, 91, 0.18);
+  white-space: nowrap;
+}
+
+[data-theme="planetarie"] .points li:last-child {
+  border-bottom: 1px solid rgba(88, 89, 91, 0.18);
+}
+
+[data-theme="planetarie"] .points__n {
+  font-weight: 500;
+  font-size: var(--fs-body);
+  letter-spacing: 0;
+  color: var(--blue);
+}
+
+[data-theme="planetarie"] .points p {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+[data-theme="planetarie"] .paper {
+  margin: 0;
+  height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+}
+
+[data-theme="planetarie"] .paper img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border: 0;
+  box-shadow: 0 16px 40px rgba(88, 89, 91, 0.2);
+}
+
+[data-theme="planetarie"].slide--split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3vw;
+  align-items: end;
+  padding-top: 10vh;
+  padding-bottom: 8vh;
+}
+
+[data-theme="planetarie"] .split-copy {
+  align-self: center;
+  min-width: 0;
+}
+
+[data-theme="planetarie"] .split-photo {
+  margin: 0;
+  height: 74vh;
+  overflow: hidden;
+  background: #f4f5f6;
+}
+
+[data-theme="planetarie"] .split-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+[data-theme="planetarie"] .split-photo--portrait img {
+  object-position: center 72%;
+}
+
+[data-theme="planetarie"].slide--values {
+  align-items: center;
+}
+
+[data-theme="planetarie"].slide--values .split-photo {
+  height: 74vh;
+  justify-self: stretch;
+  overflow: hidden;
+}
+
+[data-theme="planetarie"].slide--values .split-photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 48% 28%;
+}
+
+[data-theme="planetarie"].slide--system {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .system-plates {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  margin-top: 1vh;
+  align-items: center;
+}
+
+[data-theme="planetarie"] .system-plates figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+[data-theme="planetarie"] .system-plates img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+}
+
+[data-theme="planetarie"].slide--field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 6vw;
+  background: #d2d3d5;
+}
+
+[data-theme="planetarie"].slide--field img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="planetarie"].slide--mark {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "kick plate"
+    "notes plate";
+  column-gap: 4vw;
+  align-items: center;
+}
+
+[data-theme="planetarie"].slide--mark .kicker {
+  grid-area: kick;
+  align-self: end;
+  margin-bottom: 1.4rem;
+}
+
+[data-theme="planetarie"] .mark-plate {
+  grid-area: plate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68vh;
+  background: #fff;
+  border: 1px solid rgba(88, 89, 91, 0.16);
+}
+
+[data-theme="planetarie"] .mark-plate__mark {
+  width: min(46%, 16rem);
+  height: auto;
+}
+
+[data-theme="planetarie"] .mark-notes {
+  grid-area: notes;
+  align-self: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-theme="planetarie"] .mark-notes li {
+  margin: 0;
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(88, 89, 91, 0.18);
+  font-size: var(--fs-statement);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+[data-theme="planetarie"] .mark-notes li:last-child {
+  border-bottom: 1px solid rgba(88, 89, 91, 0.18);
+}
+
+[data-theme="planetarie"] .med {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1.1fr;
+  gap: 0.8rem;
+  height: 48vh;
+  margin-top: 3vh;
+}
+
+[data-theme="planetarie"] .med figure {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: #f6f7f8;
+}
+
+[data-theme="planetarie"] .med__type {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.6rem;
+  background: #fff;
+  border: 1px solid rgba(88, 89, 91, 0.16);
+}
+
+[data-theme="planetarie"] .med__sample {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--fs-subhead);
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+[data-theme="planetarie"] .med__meta {
+  margin: 0.8rem 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+[data-theme="planetarie"] .med__chips {
+  display: grid;
+  grid-template-rows: 1.4fr 1fr 0.8fr;
+}
+
+[data-theme="planetarie"] .med__chips span {
+  display: block;
+}
+
+[data-theme="planetarie"] .med__proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #3a3a3a;
+  border: 0;
+}
+
+[data-theme="planetarie"] .med__proof img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+[data-theme="planetarie"] .packs,
+[data-theme="planetarie"] .range,
+[data-theme="planetarie"] .photos,
+[data-theme="planetarie"] .site,
+[data-theme="planetarie"] .market {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 2.4vh;
+  min-height: 0;
+}
+
+[data-theme="planetarie"] .packs {
+  grid-template-columns: 1.15fr 0.85fr;
+  height: 62vh;
+}
+
+[data-theme="planetarie"] .packs--even {
+  grid-template-columns: 1fr 1fr;
+}
+
+[data-theme="planetarie"].slide--trial {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .trial {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 66vh;
+  margin-top: 1.2vh;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.7rem;
+  width: max-content;
+  max-width: 100%;
+}
+
+[data-theme="planetarie"] .trial__lab {
+  height: 100%;
+  flex: 0 0 auto;
+}
+
+[data-theme="planetarie"] .trial__row {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+[data-theme="planetarie"] .trial figure {
+  margin: 0;
+  background: transparent;
+}
+
+[data-theme="planetarie"] .trial__row figure {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+[data-theme="planetarie"] .trial img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+[data-theme="planetarie"].slide--packs {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .dtc {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 2vh;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+[data-theme="planetarie"] .dtc__board {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+[data-theme="planetarie"] .dtc__side {
+  flex: 0 0 auto;
+}
+
+[data-theme="planetarie"] .dtc__row {
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
+  min-height: 0;
+}
+
+/* Three squares over four. The height ratio keeps both rows the same width. */
+[data-theme="planetarie"] .dtc__row--top {
+  flex: 4 1 0;
+}
+
+[data-theme="planetarie"] .dtc__row--bot {
+  flex: 3 1 0;
+}
+
+[data-theme="planetarie"] .dtc figure {
+  margin: 0;
+  height: 100%;
+  width: max-content;
+  background: transparent;
+}
+
+[data-theme="planetarie"] .dtc img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+[data-theme="planetarie"].slide--athlete {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .athlete {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 2vh;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr 0.7fr 0.42fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+[data-theme="planetarie"] .athlete__month {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+[data-theme="planetarie"] .athlete__recover {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+
+[data-theme="planetarie"] .athlete__drink {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+[data-theme="planetarie"] .athlete__stretch {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+[data-theme="planetarie"] .athlete figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+[data-theme="planetarie"] .athlete img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-theme="planetarie"] .athlete__drink img {
+  object-position: left center;
+}
+
+[data-theme="planetarie"] .athlete__story {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+[data-theme="planetarie"] .athlete__intro {
+  grid-column: 5;
+  grid-row: 1 / span 2;
+}
+
+[data-theme="planetarie"].slide--aha {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .aha {
+  --gap: 0.55rem;
+  --cw: calc(100vw - 13% - 8vw);
+  --h: calc((var(--cw) - var(--gap)) / 2.55);
+  width: 100%;
+  height: var(--h);
+  margin-top: 1.4vh;
+  display: flex;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+[data-theme="planetarie"] .aha__board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  height: 100%;
+}
+
+[data-theme="planetarie"] .aha__row {
+  display: flex;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+[data-theme="planetarie"] .aha__row--top {
+  height: calc((100% - var(--gap)) * 0.439);
+}
+
+[data-theme="planetarie"] .aha__row--bot {
+  height: calc((100% - var(--gap)) * 0.561);
+}
+
+[data-theme="planetarie"] .aha figure {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+}
+
+[data-theme="planetarie"] .aha img {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+[data-theme="planetarie"] .aha__side {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+[data-theme="planetarie"] .aha__side figure {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+[data-theme="planetarie"] .packs figure,
+[data-theme="planetarie"] .range figure,
+[data-theme="planetarie"] .photos figure,
+[data-theme="planetarie"] .site figure,
+[data-theme="planetarie"] .market figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #f4f5f6;
+}
+
+[data-theme="planetarie"] .packs img,
+[data-theme="planetarie"] .range img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+[data-theme="planetarie"] .range {
+  grid-template-columns: repeat(6, 1fr);
+  height: 36vh;
+  align-items: center;
+}
+
+[data-theme="planetarie"] .photos {
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 62vh;
+}
+
+[data-theme="planetarie"] .photos__lead {
+  grid-row: 1 / span 2;
+}
+
+[data-theme="planetarie"] .photos__lead img {
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+[data-theme="planetarie"] .photos img,
+[data-theme="planetarie"] .site img,
+[data-theme="planetarie"] .market img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-theme="planetarie"] .photos figure:last-child img {
+  object-position: center 20%;
+}
+
+[data-theme="planetarie"] .site {
+  grid-template-columns: 1.45fr 0.7fr;
+  height: 64vh;
+}
+
+[data-theme="planetarie"] .site__hero img,
+[data-theme="planetarie"] .site figure:last-child img {
+  object-fit: contain;
+  background: #fff;
+}
+
+[data-theme="planetarie"] .market {
+  grid-template-columns: 1.35fr 0.72fr 0.55fr;
+  height: 64vh;
+}
+
+[data-theme="planetarie"] .market__ad img {
+  object-fit: contain;
+  background: #fff;
+}
+
+[data-theme="planetarie"] .market__card img {
+  object-fit: cover;
+  object-position: center 42%;
+  background: #fff;
+}
+
+[data-theme="planetarie"].slide--diff {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  background: #eceff4;
+  padding: 4.2vh var(--content-right) 1.6vh var(--content-left);
+  overflow: hidden;
+}
+
+[data-theme="planetarie"].slide--diff .kicker {
+  margin-bottom: 0.35rem;
+}
+
+[data-theme="planetarie"].slide--diff .display {
+  position: absolute;
+  left: 4.6vw;
+  bottom: 7.5vh;
+  z-index: 3;
+  margin: 0;
+  font-size: var(--fs-subhead);
+  line-height: 1;
+  transform: rotate(-90deg);
+  transform-origin: left bottom;
+}
+
+[data-theme="planetarie"] .diff {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 0;
+  align-items: stretch;
+}
+
+[data-theme="planetarie"] .diff figure {
+  margin: 0;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="planetarie"] .diff img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="planetarie"].slide--sessions {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .sessions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-top: 3.2vh;
+  align-content: start;
+}
+
+[data-theme="planetarie"] .sessions figure {
+  margin: 0;
+  min-width: 0;
+}
+
+[data-theme="planetarie"] .sessions img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="planetarie"].slide--campaigns {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="planetarie"] .campaigns {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  height: auto;
+  margin-top: 1.4vh;
+  min-height: 0;
+}
+
+[data-theme="planetarie"] .campaigns figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--gray-bar);
+}
+
+[data-theme="planetarie"] .campaigns img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="planetarie"].slide--pla-out {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 4vw;
+  align-items: center;
+}
+
+[data-theme="planetarie"].slide--pla-out .kicker {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+[data-theme="planetarie"] .outcome {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  list-style: none;
+  margin: 2vh 0 0;
+  padding: 0;
+}
+
+[data-theme="planetarie"] .outcome li {
+  padding: 1.5rem 0 1.2rem;
+  border-top: 1px solid rgba(88, 89, 91, 0.2);
+}
+
+[data-theme="planetarie"] .outcome li:last-child {
+  border-bottom: 1px solid rgba(88, 89, 91, 0.2);
+}
+
+[data-theme="planetarie"] .outcome__n {
+  display: block;
+  font-weight: 700;
+  font-size: var(--fs-display);
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+[data-theme="planetarie"] .outcome__s {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+[data-theme="planetarie"] .outcome__object {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  height: 74vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="planetarie"] .outcome__object img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+[data-theme="planetarie"].slide--close {
+  padding: 0;
+  background:
+    linear-gradient(115deg, #21b575 0%, #1aa3b5 48%, #27a9e1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="planetarie"] .close-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  width: min(42vw, 34rem);
+  height: 58vh;
+  background: #fff;
+}
+
+[data-theme="planetarie"] .close-card img {
+  width: min(52%, 14rem);
+  height: auto;
+}
+
+.stage:has([data-theme="planetarie"].slide--close.is-on) .pager {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-line__in,
+  .is-on .h-line__in {
+    transform: none;
+    animation: none;
+  }
+}

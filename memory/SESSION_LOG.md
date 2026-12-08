@@ -348,3 +348,27 @@ Append-only. Newest entries at the **bottom**.
 **Left out of the commit on purpose:** `site/app/page.tsx`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, and other local experiments.
 
 **Next:** Pause. Resume on the live deck.
+
+---
+
+## 2026-12-08 — Planetarie half of the interview deck
+
+**Focus:** Finish the combined interview deck and close the day. One sequence at `/presentation/yca/` (`#s=` is 1-indexed). Planetarie CSS is scoped to `[data-theme="planetarie"]` and loaded after the YCA sheet. Standalone mirror: `/presentation/planetarie/`.
+
+**Shipped:**
+- Four slides removed from both decks: “The range / One system.”, “People, then proof.”, “The shop / The site.”, “In market.” Pager is **38**.
+- Planetarie run is slides 23–38: welcome, category, Water only, The difference, Values first, The sessions, The system, field plate, Med-tech, Trial and error (32), Direct to consumer (33), Direct to athlete (34), Aha moment (35), The campaigns (36), The outcome (37), close (38).
+- Page 32: white lab photo large on the left; bottle and powder pouch stacked on the right at the same height. Class is `slide--trial` so DTC is untouched. Group height 66vh. Images use height 100% and width auto so nothing is cropped.
+- Page 33: seven quiet marble stills (`dtc-01`–`dtc-07`) plus the Muscle Rub stick as `.dtc__side`. The colorful campaign set was rejected and is not referenced.
+- Page 34: equal-gap grid. Recover Fast and Drink Additive are the two largest, equal width. Other cells use `object-fit: cover`.
+- Page 35: all eight images are one collage with equal gaps. Row heights come from aspect sums so photos are not letterboxed or clipped. Side column is the desk clinician and the standing clinician. K-9 Infusion label is in the top row.
+- Page 36: campaigns grid flexes into leftover height. `object-fit: contain`. The old `height: 68vh` was clipping the third row.
+- Page 37: right image is the awards and certifications sheet (`outcome-awards.jpg`). Outcome copy is unchanged.
+- Harris medals image stays off page 10. Academy logo and portrait stay. `/work/planetarie` was not edited. NDA blocklist unchanged.
+- Cache: YCA `presentation.css?v=217`, Planetarie `presentation.css?v=60`. Both index files carry `v=60`.
+
+**Checked:** Headless Edge screenshots of pages 32, 34, 35, and 36 at 1920×1080. Page 35 (`aha-grid2.png`) showed all eight images, equal gaps, 35/38.
+
+**Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
+
+**Next:** Interview from `https://martindrexler.com/presentation/yca/`. Third overview tile stays “?” until Martin names the piece. 2022 schools and students stay XXX.
