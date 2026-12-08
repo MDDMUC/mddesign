@@ -319,3 +319,32 @@ Append-only. Newest entries at the **bottom**.
 **Left out of the commit on purpose:** `site/app/page.tsx`, `site/public/videos/yca/`, the Manwë resume PDF, `martin-3d`, and other local experiments.
 
 **Open:** Third overview tile is empty. Planetarie branding is not applied. Effra is not installed. 2022 schools and students stay XXX.
+
+---
+
+## 2026-12-08 — Session close
+
+**Focus:** Stop for the day. No further deck edits.
+
+**Shipped:** Nothing new. The deck from `1a424ad` is already on `main` and answered 200 at `https://martindrexler.com/presentation/yca/` with 23 slides and the Vimeo link.
+
+**Left uncommitted:** `site/app/page.tsx`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, and this close note.
+
+**Next:** Open the live deck when the interview work resumes. Fill the third overview tile only when Martin names the piece.
+
+---
+
+## 2026-12-08 — YCA deck pass, then pause
+
+**Focus:** Keep editing the interview deck, then log, commit, and push before a pause.
+
+**Shipped:**
+- Page 4 background replaced with a larger museum frame and pulled back inside the slide.
+- Starting point split into photos (with 2019) and challenge tiles. People slide moved to position 7.
+- Harris slide, torch animation on the gold card, six Carry the Torch stills, curriculum body shortened onto the existing curriculum page.
+- Schools slide is an overlapping collage of eight photos. The four tiles and the Innovation Event card are gone.
+- Deck is 24 slides. Program plate is gone.
+
+**Left out of the commit on purpose:** `site/app/page.tsx`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, and other local experiments.
+
+**Next:** Pause. Resume on the live deck.
