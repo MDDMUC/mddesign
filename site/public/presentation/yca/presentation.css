@@ -2422,6 +2422,10 @@ body {
   object-fit: contain;
 }
 
+.mark-wall img.mark--lg { transform: scale(1.1); }
+.mark-wall img.mark--sm { transform: scale(0.95); }
+.mark-wall img.mark--bella { transform: scale(0.85); }
+
 .pager {
   position: absolute;
   z-index: 2;
