@@ -79,7 +79,7 @@ Treat **live `site/` as what ships**. Update BRIEF/SYSTEM/CLAUDE/colophon when a
 4. **Homepage essays / `/journal`** — only when writing exists.
 5. **Doc reconciliation** — SYSTEM §14 / colophon still mention fluid / ChromeStrip in places.
 6. **`/work/archive`** — phase 3. Do not start without Martin.
-7. **Interview portfolio one-scroll** — second round, 45 minutes, 2–3 pieces. Look comes from `site/public/blackwave-static/`. Skill: `.grok/skills/mddesign-presentation/SKILL.md`. One sequence at `/presentation/yca/` (`site/public/presentation/yca/index.html`) plus Planetarie CSS and images in `site/public/presentation/planetarie/`. **38 slides** as of 2026-12-08 (YCA, then Planetarie 23–38). Cache: YCA `presentation.css?v=217`, Planetarie `?v=60`. Local dev is port 3010 from `site/public`. Film opens Vimeo 444288343. 2022 school and student counts stay XXX. Do not edit `/work/planetarie` from the deck. Harris medals stay off. Fit photos to their aspect when a cell would letterbox or clip.
+7. **Interview portfolio one-scroll** — 45 minutes. Public address is `https://www.martindrexler.com/presentation` (same deck as `/presentation/yca/`). **42 slides** as of 2026-12-09. Order: Deep Dive, Today (YCA, Planetarie, Cepres logo), YCA, Planetarie through the close (38), Cepres 39–41, selected-marks wall 42. YCA CSS `presentation.css?v=240`. Planetarie CSS `?v=60`. 2022 school and student counts stay XXX. Do not edit `/work/planetarie` from the deck. Harris medals stay off. Vercel hobby deployment storage is cumulative copies of every deploy (~480 MB each because of `site/public` video); do not delete deck assets to free it.
 
 ## Design process (installed 2026-08-31)
 

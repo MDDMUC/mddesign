@@ -372,3 +372,23 @@ Append-only. Newest entries at the **bottom**.
 **Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
 
 **Next:** Interview from `https://martindrexler.com/presentation/yca/`. Third overview tile stays “?” until Martin names the piece. 2022 schools and students stay XXX.
+
+---
+
+## 2026-12-09 — Interview deck through Cepres and the logo wall
+
+**Focus:** Finish the combined deck for the morning meeting, then log, commit, and push.
+
+**Shipped:**
+- Public address is `https://www.martindrexler.com/presentation`. Same HTML as `/presentation/yca/`. Pager is **42**.
+- Opening title is DEEP DIVE. Today’s third tile is the Cepres wordmark.
+- Real Events (19) and the engagement stripe (21) were reworked in the room. CSS is `presentation.css?v=240`.
+- Logo wall is slide 42. Fifteen client marks from `F:\WORK`, with the lockups and scales Martin named. No gold stripe on that slide.
+- Cepres is slides 39–41, after the Planetarie close: Private markets, 125,000 filters, Seven scenarios. Copy is from `assets/documents/MartinDrexler-UIUXPortfolio2026.pdf`. Images are the existing `/images/work/cepres/` rasters.
+- Motion: slide fade 220ms ease-out, headline rise 280ms, film press scale 0.96. Torch puzzle pieces have no outline. Other figure photos keep a hairline outline.
+- Two skills are installed and were used one at a time: `emil-design-eng`, then `make-interfaces-feel-better`.
+- Vercel’s 10 GB deployment-storage warning is retained copies of every deploy (~480 MB each). The live site is not 10 GB. Nothing was deleted.
+
+**Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
+
+**Next:** Present from `https://www.martindrexler.com/presentation`. 2022 schools and students on the Scaling chart stay XXX until Martin has the numbers.

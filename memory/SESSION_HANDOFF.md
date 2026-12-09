@@ -2,49 +2,38 @@
 
 > Rewrite this whole file at session end. Next session reads this first after the protocol.
 
-**Last updated:** 2026-12-08
-**Session:** Closed. Combined YCA + Planetarie interview deck logged for commit and push to `main`.
+**Last updated:** 2026-12-09
+**Session:** Closed. Interview deck logged, committed, and pushed to `main`.
 
 ---
 
 ## Current focus
 
-1. **Interview deck** — one sequence at `https://martindrexler.com/presentation/yca/` (`#s=` is 1-indexed, **38 slides**). Local: `http://127.0.0.1:3010/presentation/yca/` (`python -m http.server 3010` from `site/public`; port 3000 is Ghostsignal).
-2. **Files** — `site/public/presentation/yca/index.html` is the combined deck. YCA sheet: `presentation.css?v=217` (do not restyle YCA to fix Planetarie). Planetarie sheet: `/presentation/planetarie/presentation.css?v=60`, loaded after YCA, scoped with `[data-theme="planetarie"]` and **no space** before the slide class. Standalone mirror: `site/public/presentation/planetarie/index.html` (relative `img/` paths, same `?v=60`).
-3. **Planetarie order (23–38):** welcome + badges, category + Pioneer logo, Water only, The difference, Values first, The sessions, The system, field plate, Med-tech, Trial and error (32), Direct to consumer (33), Direct to athlete (34), Aha moment (35), The campaigns (36), The outcome (37), close (38). Page 30 is the gray field plate.
-4. **Film** — clicking the player opens `https://vimeo.com/444288343` in a new tab.
-5. **Blackwave** — still the application one-scroll. Do not restyle it from this deck. Do not edit `/work/planetarie`.
+1. **Interview deck** — one sequence at `https://www.martindrexler.com/presentation` (`#s=` is 1-indexed, **42 slides**). `/presentation/yca/` still serves the same file. Local: `http://127.0.0.1:3010/presentation/` (`python -m http.server 3010` from `site/public`).
+2. **Files** — `site/public/presentation/index.html` is a copy of `site/public/presentation/yca/index.html`. Edit both, or edit `yca/index.html` and copy it up. YCA sheet: `presentation.css?v=240`. Planetarie sheet: `/presentation/planetarie/presentation.css?v=60`.
+3. **Order:** 1 Deep Dive. 2 Today (YCA mark, Planetarie mark, Cepres wordmark). 3–22 YCA. 23–38 Planetarie, close on 38. 39–41 Cepres (Private markets, 125,000 filters, Seven scenarios). 42 selected marks.
+4. **2022** on the Scaling chart is still `XXX` schools and students.
+5. **Do not** edit `/work/planetarie` from this deck. Do not restyle `/blackwave`. Harris medals stay off page 10.
 
 ---
 
 ## What changed this sitting
 
-- Removed four Planetarie slides (range, people/proof, shop/site, in market). Pager is 38.
-- Page 32 Trial and error: lab left, bottle and pouch stacked right, full frames, 66vh.
-- Page 33: seven marble stills plus Muscle Rub stick. Colorful DTC set is unused.
-- Page 34: Recover Fast and Drink Additive are the two largest cells; equal 0.55rem gap; cover.
-- Page 35: eight-image aspect-fit collage (recover, K-9, month, Chris, kit, infusion, desk clinician, standing clinician). Equal gaps. No letterbox, no clip.
-- Page 36 campaigns: flex grid, contain, nothing clipped at the bottom.
-- Page 37 right image is `outcome-awards.jpg`.
-- Type is Futura PT on Planetarie only. Pager: `.stage[data-theme="planetarie"] .pager`.
-- Fit rule when Martin rejects bars and crops: size the row from the image aspects (`height: 100%; width: auto`). Do not use `object-fit: contain` inside a stretched cell. Specificity: `[data-theme="planetarie"] .aha figure` beats a later two-class rule. Bump `?v=` in **both** index files.
+- Real Events collage (slide 19) rebuilt: chamber audience, podium and museum swapped, pointing portrait in the top row, museum speaker and bottom-center speaker crops, collage taller, tower photo removed, welcome-table photo added small.
+- Engagement stripe (slide 21) and the three group shots share height. The group row is `flex: 0 0 calc((79vw - 1.4rem) / 6 - 25px)`.
+- Opening title is DEEP DIVE. Third Today tile is the Cepres wordmark, not the word Marks.
+- Logo wall is the last slide. Fifteen squares, layered black shadow. Everhold is drawn black because the source is neon. Sign Mapper and Creative Consortium include the name. Dentistry.one is the vertical lockup. Scales: Lynx and Single Path 1.1, Bella 0.8075, NeuroHope 0.95, Sweetgoat 0.9025, Consortium 0.85. No gold stripe on that slide.
+- Cepres is three slides from the UI/UX portfolio PDF, after the Planetarie close. Images are the existing `/images/work/cepres/` rasters.
+- Motion: slide fade 220ms ease-out. Headline rise 280ms. Film press scale 0.96. Torch puzzle pieces have no photo outline. Other figure photos keep a 1px black outline at 10% opacity.
+- Skills installed, not used together: `.grok/skills/emil-design-eng/` and `.grok/skills/make-interfaces-feel-better/`. The list of seven UI references is in workspace memory `topics/ui-agent-references.md`.
+- Vercel hobby deployment storage hit 10 GB because each push stores another ~480 MB copy. Not a single oversized upload. Nothing was deleted.
 
 ---
 
-## Blockers / watchouts
+## Left out of the commit on purpose
 
-- Do not commit `site/public/videos/yca/`. The deck uses Vimeo.
-- 2022 on the chart is `XXX schools` and `XXX students`.
-- Effra is named in CSS and is not installed. Fallback is Avenir Next, Century Gothic, Trebuchet MS.
-- Third overview tile is a large “?”. Planetarie is the second mark only.
-- Gold headlines in a headless screenshot often look pale because the line-rise is frozen.
-- Do not commit `.env.local`, `site/app/page.tsx` (unrelated local edit), `martin-3d`, or the Manwë resume PDF.
-- Work was committed from `main`. `refactor/design-system-cleanup` does not have this deck pass.
+`.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
 
----
+## Next
 
-## Exact next steps
-
-1. Open `https://martindrexler.com/presentation/yca/#s=35` after Vercel and hard-refresh so `presentation.css?v=60` loads.
-2. Fill the third overview tile when Martin names the piece.
-3. 2022 on the YCA chart stays `XXX schools` and `XXX students`.
+Deck is ready to present. Fill 2022 school and student counts when Martin has the numbers.
