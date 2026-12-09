@@ -12,6 +12,8 @@ body {
   color: #010101;
   font-family: var(--font-sans);
   font-weight: var(--fw-book);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -2256,7 +2258,7 @@ body {
 }
 
 .film-play:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .film-play:focus-visible {
@@ -2281,6 +2283,7 @@ body {
   font-size: var(--fs-display-l);
   letter-spacing: -0.03em;
   line-height: 0.9;
+  text-wrap: balance;
 }
 
 .h-line {
@@ -2314,6 +2317,7 @@ body {
   color: var(--ink-dim);
   font-size: var(--text-lg);
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .agenda {
@@ -2411,6 +2415,11 @@ body {
   object-position: left center;
 }
 
+.slide figure img {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
 .cepres-notes {
   max-width: 48rem;
   margin: 0.4rem 0 0;
@@ -2421,6 +2430,7 @@ body {
   font-weight: 500;
   font-size: clamp(1.05rem, 1.4vw, 1.28rem);
   line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .cepres-stats {
@@ -2471,7 +2481,10 @@ body {
   box-sizing: border-box;
   padding: 16%;
   background: #fff;
-  box-shadow: 0 10px 26px rgba(88, 89, 91, 0.14);
+  box-shadow:
+    0 0 0 1px oklch(0 0 0 / 0.06),
+    0 1px 2px -1px oklch(0 0 0 / 0.06),
+    0 10px 24px oklch(0 0 0 / 0.08);
 }
 
 .mark-wall img {
