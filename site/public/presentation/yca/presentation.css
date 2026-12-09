@@ -1889,8 +1889,8 @@ body {
 
 .ev-chamber { left: 0; top: 0; width: 30%; height: 36%; z-index: 2; }
 .ev-podium { left: 22%; top: 0; width: 26%; height: 42%; z-index: 3; }
-.ev-boards { left: 42%; top: 0; width: 30%; height: 38%; z-index: 2; }
-.ev-connections { right: 0; top: 0; width: 32%; height: 40%; z-index: 4; }
+.ev-audience { left: 44%; top: 0; width: 56%; height: 46%; z-index: 4; }
+.ev-audience img { object-position: center 38%; }
 .ev-tower { left: 0; top: 22%; width: 28%; height: 46%; z-index: 5; }
 .ev-boxes { left: 20%; top: 32%; width: 30%; height: 42%; z-index: 6; }
 .ev-talk { left: 42%; top: 28%; width: 24%; height: 38%; z-index: 6; }
