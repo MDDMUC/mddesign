@@ -1898,7 +1898,7 @@ body {
 .ev-string-yard { right: 0; top: 32%; width: 28%; height: 36%; z-index: 5; }
 .ev-circle { left: 0; bottom: 0; width: 36%; height: 42%; z-index: 4; }
 .ev-museum { left: 22%; top: 0; width: 26%; height: 42%; z-index: 3; }
-.ev-museum img { object-position: center top; }
+.ev-museum img { object-position: center -50px; }
 .ev-hands { right: 0; bottom: 0; width: 38%; height: 42%; z-index: 6; }
 
 .how-quad {
