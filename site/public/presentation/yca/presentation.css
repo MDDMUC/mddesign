@@ -2424,7 +2424,9 @@ body {
 
 .mark-wall img.mark--lg { transform: scale(1.1); }
 .mark-wall img.mark--sm { transform: scale(0.95); }
-.mark-wall img.mark--bella { transform: scale(0.85); }
+.mark-wall img.mark--goat { transform: scale(0.9025); }
+.mark-wall img.mark--bella { transform: scale(0.8075); }
+.mark-wall img.mark--cc { transform: scale(0.85); }
 
 .pager {
   position: absolute;
