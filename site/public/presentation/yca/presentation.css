@@ -1,6 +1,7 @@
 :root {
   /* Was YCA blue #2c629b. Every former blue text color reads this. */
   --yca-ink: #a3a4a6;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html,
@@ -40,7 +41,7 @@ body {
   padding: 12vh 8vw 12vh var(--content-left);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 220ms var(--ease-out);
 }
 
 .slide.is-on {
@@ -2250,6 +2251,14 @@ body {
   background: transparent;
 }
 
+.film-play {
+  transition: transform 160ms var(--ease-out);
+}
+
+.film-play:active {
+  transform: scale(0.97);
+}
+
 .film-play:focus-visible {
   outline: 3px solid #f3b749;
   outline-offset: 4px;
@@ -2288,11 +2297,11 @@ body {
 }
 
 .is-on .h-line__in {
-  animation: line-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: line-in 280ms var(--ease-out) forwards;
 }
 
 .is-on .h-line:nth-child(2) .h-line__in {
-  animation-delay: 0.12s;
+  animation-delay: 60ms;
 }
 
 @keyframes line-in {
