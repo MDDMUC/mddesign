@@ -2420,6 +2420,10 @@ body {
   outline-offset: -1px;
 }
 
+.piece img {
+  outline: none;
+}
+
 .cepres-notes {
   max-width: 48rem;
   margin: 0.4rem 0 0;
