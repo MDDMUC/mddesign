@@ -1848,6 +1848,7 @@ body {
 .slide--events {
   display: flex;
   flex-direction: column;
+  padding-bottom: 6vh;
 }
 
 .slide--events .display {
