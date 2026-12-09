@@ -1894,10 +1894,11 @@ body {
 .ev-tower { left: 0; top: 22%; width: 28%; height: 46%; z-index: 5; }
 .ev-boxes { left: 20%; top: 32%; width: 30%; height: 42%; z-index: 6; }
 .ev-talk { left: 46%; top: 0; width: 26%; height: 42%; z-index: 5; }
-.ev-string-hall { left: 58%; top: 26%; width: 24%; height: 36%; z-index: 3; }
+.ev-string-hall { left: 44%; top: 24%; width: 32%; height: 44%; z-index: 5; }
 .ev-string-yard { right: 0; top: 32%; width: 28%; height: 36%; z-index: 5; }
 .ev-circle { left: 0; bottom: 0; width: 36%; height: 42%; z-index: 4; }
 .ev-museum { left: 22%; top: 0; width: 26%; height: 42%; z-index: 3; }
+.ev-museum img { object-position: center top; }
 .ev-hands { right: 0; bottom: 0; width: 38%; height: 42%; z-index: 6; }
 
 .how-quad {
