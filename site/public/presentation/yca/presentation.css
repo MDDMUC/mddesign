@@ -1895,7 +1895,7 @@ body {
 .ev-audience img { object-position: center top; }
 .ev-boxes { left: 0; top: 22%; width: 28%; height: 46%; z-index: 5; }
 .ev-talk { left: 46%; top: 0; width: 26%; height: 42%; z-index: 5; }
-.ev-string-hall { left: 44%; top: 24%; width: 32%; height: 44%; z-index: 5; }
+.ev-string-hall { left: 30%; top: calc(24% + 25px); width: 32%; height: calc(44% - 50px); z-index: 5; }
 .ev-string-yard { right: 0; top: 32%; width: 28%; height: 36%; z-index: 5; }
 .ev-circle { left: 0; bottom: 0; width: 36%; height: 42%; z-index: 4; }
 .ev-museum { left: 22%; top: 0; width: 26%; height: 42%; z-index: 3; }
