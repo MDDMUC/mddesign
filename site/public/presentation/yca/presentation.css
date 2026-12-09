@@ -1833,7 +1833,7 @@ body {
 .slide--engagement .how-frame {
   min-height: 0;
   margin: 0;
-  height: calc((100cqw - 1.4rem) / 6 - 50px);
+  height: calc((100cqw - 1.4rem) / 6 - 25px);
   overflow: hidden;
 }
 
