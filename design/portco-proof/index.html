@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portco Proof — working note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff;
+      --ink: #000;
+      --ink-80: #1a1a1a;
+      --ink-70: #404040;
+      --ink-50: #737373;
+      --line: #d9d9d9;
+      --wash: #f2f2f2;
+      --sans: "Inter", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink-80); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.45;
+      font-optical-sizing: auto;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 96px; }
+    .kicker, .label, th, .meta, .num, caption {
+      font-family: var(--mono);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .kicker { font-size: 12px; color: var(--ink-50); margin: 0 0 16px; }
+    h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.95;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      margin: 0 0 20px;
+    }
+    .lede { font-size: 20px; max-width: 38em; margin: 0 0 28px; }
+    .meta { font-size: 12px; color: var(--ink-70); border-top: 1px solid var(--ink); padding-top: 12px; }
+    .prices {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      margin: 36px 0 8px;
+    }
+    .prices div { padding: 16px 14px 18px; border-right: 1px solid var(--line); }
+    .prices div:last-child { border-right: 0; }
+    .prices strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin-top: 6px;
+    }
+    .label { font-size: 11px; text-transform: uppercase; color: var(--ink-50); }
+    h2 {
+      font-size: 13px;
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 56px 0 16px;
+      padding-top: 8px;
+    }
+    .grid4, .grid2 { display: grid; gap: 12px; }
+    .grid4 { grid-template-columns: repeat(4, 1fr); }
+    .grid2 { grid-template-columns: 1fr 1fr; }
+    article, .card {
+      border: 1px solid var(--line);
+      padding: 16px 16px 18px;
+      background: var(--bg);
+    }
+    .num { font-size: 12px; color: var(--ink-50); display: block; margin-bottom: 8px; }
+    article h3, .card h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 8px; }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    caption { caption-side: bottom; text-align: left; font-size: 12px; color: var(--ink-50); padding-top: 8px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--ink-50); font-weight: 400; }
+    td.n { font-family: var(--mono); font-size: 12px; color: var(--ink-50); width: 2.5em; }
+    .warn { color: var(--ink-70); }
+    blockquote {
+      margin: 0;
+      padding: 20px 22px;
+      background: var(--wash);
+      font-size: 17px;
+      white-space: pre-wrap;
+    }
+    ol.plan { list-style: none; margin: 0; padding: 0; }
+    ol.plan li {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    ol.plan li:last-child { border-bottom: 1px solid var(--line); }
+    ol.plan strong { font-weight: 500; }
+    a { color: inherit; }
+    .foot { margin-top: 48px; font-family: var(--mono); font-size: 12px; color: var(--ink-50); }
+    @media (max-width: 800px) {
+      .prices, .grid4, .grid2, ol.plan li { grid-template-columns: 1fr; }
+      .prices div { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">Local working note · 16 Dec 2026 · not the public offer · not a CV line</p>
+    <h1>Portco Proof</h1>
+    <p class="lede">A 10-day sprint for one private-equity-backed company: a story a partner can forward, a one-scroll that replaces the PDF, a thin system, and a kit their own person can run.</p>
+    <p class="meta">Source of the words: bewerbungen/side-projects/portco-proof/. This page is a view of that note. Nothing has been sent. Open the HTML file. It is outside site/, so it does not deploy with martindrexler.com.</p>
+
+    <section class="prices" aria-label="Prices">
+      <div><span class="label">Pilot</span><strong>€9,500</strong>10 working days, one company. Half to start.</div>
+      <div><span class="label">Then</span><strong>€2,000</strong>per month. One update, one extra surface.</div>
+      <div><span class="label">Cap</span><strong>4</strong>retainers, then the sprint goes to €14,000.</div>
+      <div><span class="label">Hold</span><strong>€6,000</strong>three months, so month four is not a chase.</div>
+    </section>
+
+    <h2>What they get</h2>
+    <div class="grid4">
+      <article>
+        <span class="num">01</span>
+        <h3>Ninety-second story</h3>
+        <p>Who it is for now, what changed, three proofs. Written with the operating partner or the CEO.</p>
+      </article>
+      <article>
+        <span class="num">02</span>
+        <h3>One-scroll</h3>
+        <p>Password-optional page on a subdomain you ship. Same craft as the Blackwave / YCA piece, cut to one company.</p>
+      </article>
+      <article>
+        <span class="num">03</span>
+        <h3>Thin system</h3>
+        <p>Type, color, eight components. A new logo lockup only if the old one fails. Enough that the next deck does not drift.</p>
+      </article>
+      <article>
+        <span class="num">04</span>
+        <h3>A kit they run</h3>
+        <p>Prompts, a quarterly update template, and a short recording of you using it on their content.</p>
+      </article>
+    </div>
+
+    <h2>Left out of version one</h2>
+    <div class="grid2">
+      <div class="card"><h3>Not in the sprint</h3><p>Full rebrand. Multi-page marketing site. Motion film. Social retainer. Customer data in a public model. Hours for sale.</p></div>
+      <div class="card"><h3>Not the business</h3><p>AI receptionist. Zapier retainer. Micro-SaaS. Content mill. Gumroad prompt pack. Generic workshop. An AI-operations job. Slide-only decks, which already clear at a few hundred dollars.</p></div>
+    </div>
+
+    <h2>Why you</h2>
+    <div class="grid2">
+      <article>
+        <span class="num">CEPRES</span>
+        <h3>You have been in the room</h3>
+        <p>PE.Analyzer, under Martin Drexler Design LLC. 76 user roles to 7 scenarios, seven iterations. Six Private Equity Wire awards as outcomes of the engagement. Consulting, not employment.</p>
+      </article>
+      <article>
+        <span class="num">Craft</span>
+        <h3>The page already exists as a skill</h3>
+        <p>The 42-beat Blackwave / YCA one-scroll. A PDF dies in an inbox. A link gets forwarded inside the partnership.</p>
+      </article>
+      <article>
+        <span class="num">Place</span>
+        <h3>Munich, German, English, Denver</h3>
+        <p>Puchheim. Mid-market private equity is local. Teaching at Daniels and the World Trade Center Denver was design as a business metric.</p>
+      </article>
+      <article>
+        <span class="num">Close</span>
+        <h3>You ship it</h3>
+        <p>Figma plus the Next.js practice behind martindrexler.com. The deliverable is the site, not a handoff. Dental (MouthWatch → Dentistry.One) is the fallback vertical, same price, same four parts.</p>
+      </article>
+    </div>
+
+    <h2>What buyers already pay</h2>
+    <table>
+      <thead><tr><th>Published</th><th>Price</th><th>Source, as of the note</th></tr></thead>
+      <tbody>
+        <tr><td>Brand sprint</td><td>$10,000–$20,000</td><td>DesignMe, Oct 2026</td></tr>
+        <tr><td>Brand sprint</td><td>$15,000</td><td>PIXELUP LABS</td></tr>
+        <tr><td>Brand + website</td><td>$25,000–$40,000</td><td>PIXELUP. DesignMe brand + site from $15k–$25k</td></tr>
+        <tr><td>Story, research, and deck</td><td>from $5,000 to $11,500</td><td>spectup, ochi, Slidebean sprint</td></tr>
+        <tr><td>Design-only slides</td><td>about $300–$1,500</td><td>24Slides, Slidebean design package. Do not compete here.</td></tr>
+        <tr><td>Typical branding project</td><td>$10,000–$49,999, average ~$71,650</td><td>Clutch, via DesignMe, guide described as Sep 2026</td></tr>
+        <tr><td>German sell-side retainer</td><td>€3,000–€10,000 / month, plus 3–7%</td><td>Nordvisory, Jul 2026. Context for the process, not your fee.</td></tr>
+      </tbody>
+      <caption>Re-check a number before it goes in a letter. Full URLs are in EVIDENCE.md.</caption>
+    </table>
+
+    <h2>Fifteen buyers</h2>
+    <p style="margin-bottom:14px">Prospects, not relationships. Write one warm name first. Woodmark only if that name does not exist.</p>
+    <table>
+      <thead><tr><th></th><th>Who</th><th>Why they were named</th></tr></thead>
+      <tbody>
+        <tr><td class="n">01</td><td>Deutsche Private Equity, Munich</td><td>Mid-market growth. A new platform needs a face before the next add-on.</td></tr>
+        <tr><td class="n">02</td><td>Paragon Partners, Munich</td><td>Mid-market since 2004. Mittelstand sites lag the information memorandum.</td></tr>
+        <tr><td class="n">03</td><td>Afinum, Munich</td><td>Succession and carve-outs. The company changes hands and still looks like the old owner.</td></tr>
+        <tr><td class="n">04</td><td>EMERAM, Munich</td><td>Consumer and technology. Brand equity is part of the published thesis.</td></tr>
+        <tr><td class="n">05</td><td>IK Partners, Munich office</td><td>DACH small-cap. Confirm the office is still there before writing.</td></tr>
+        <tr><td class="n">06</td><td>Vision Mittelstand Partners</td><td>Munich, Regerstraße 98. Digitalization buyouts since 2024.</td></tr>
+        <tr><td class="n">07</td><td>Woodmark Consulting</td><td>PitchBook: buyout 4 Sep 2025 with Vision Mittelstand. First named company if the warm letter has no address.</td></tr>
+        <tr><td class="n">08</td><td>Mutares, Munich</td><td>Turnaround. Harder first client. Pitch the portco, not the holding company.</td></tr>
+        <tr><td class="n">09</td><td class="warn">AUCTUS, Munich</td><td class="warn">Unchecked on 16 Dec 2026. Open their site first.</td></tr>
+        <tr><td class="n">10</td><td class="warn">Orlando Management</td><td class="warn">Unchecked. Industrial and services.</td></tr>
+        <tr><td class="n">11</td><td class="warn">Quadriga Capital</td><td class="warn">Unchecked. Confirm the city. Healthcare overlap.</td></tr>
+        <tr><td class="n">12</td><td class="warn">SHS, Tübingen</td><td class="warn">Unchecked. Healthcare. Closer to Dentistry.One.</td></tr>
+        <tr><td class="n">13</td><td class="warn">Bregal Unternehmerkapital</td><td class="warn">Unchecked. Operating partners hire per company.</td></tr>
+        <tr><td class="n">14</td><td class="warn">Waterland, German team</td><td class="warn">Unchecked. Buy-and-build. Each add-on is a consistency job.</td></tr>
+        <tr><td class="n">15</td><td>One CEPRES-side GP you already presented to</td><td>You name the person. Do not guess it from the case study.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The letter</h2>
+    <p style="margin-bottom:12px">One person. Subject is the company name. Attach nothing. URL only after the public page exists.</p>
+    <blockquote>[Name] — I kept the CEPRES work in mind when I started doing this for one portfolio company at a time.
+
+Ten days. €9,500. You get a one-page story a partner can forward, a short site that replaces the PDF, and a small system your own person can update. I am taking one company in January.
+
+If a portco is about to raise, hire, or meet buyers and the site still looks like the old company, send me the name. I will reply with a single question and a date.</blockquote>
+    <p style="margin-top:12px">If they answer, the question is: which company, and what decision is the page supposed to change? Then a 25-minute call. Show one Blackwave frame and one CEPRES screen. Ask for the pilot before you hang up.</p>
+
+    <h2>Thirty days</h2>
+    <ol class="plan">
+      <li><strong>Tonight · 90 min</strong><span>One noindex page on martindrexler.com, unlinked from the nav. Four deliverables, the price, one real frame. Send the letter to one person.</span></li>
+      <li><strong>Days 2–3</strong><span>A six-section demo scroll. Public facts only. Keller-shaped or CEPRES-shaped. Six hours. This is what you show.</span></li>
+      <li><strong>Days 4–7</strong><span>Five letters to people who can introduce an operating partner. One follow-up on day 7, a single still, no second pitch.</span></li>
+      <li><strong>Days 8–14</strong><span>The ask is a date, not a proposal. A dental group gets the same offer if that is the reply.</span></li>
+      <li><strong>Days 15–24</strong><span>Run the pilot, or send ten more letters to named people. No second product.</span></li>
+      <li><strong>Days 25–30</strong><span>Deliver. Ask what they need again in ninety days. Invoice the €6,000 hold.</span></li>
+    </ol>
+
+    <h2>Tools</h2>
+    <div class="grid4">
+      <article><span class="num">Story</span><h3>You</h3><p>On the call. No model writes the ninety seconds.</p></article>
+      <article><span class="num">System</span><h3>Figma</h3><p>Tokens, the way the portfolio already works.</p></article>
+      <article><span class="num">Page</span><h3>Next.js</h3><p>Vercel, on a subdomain they can take later. Built in mddesign when you ask.</p></article>
+      <article><span class="num">Stills</span><h3>Grok</h3><p>Image and short motion, art-directed. No generated logos. No generated faces.</p></article>
+    </div>
+
+    <h2>Held assumptions</h2>
+    <div class="card">
+      <p>This sits beside GHOSTSignal as cash work. GHOSTSignal stays off CVs. About ten hours a week was the planning guess, not a promise you made. Rows 9–14 on the buyer list were not re-opened on 16 December 2026. Parker’s article is the 14 December 2026 post by @DotComParker, status 2132534797230829933. His seven shovels were considered and set aside.</p>
+    </div>
+
+    <p class="foot">design/portco-proof/index.html · words canonical in C:\Users\heyma\bewerbungen\side-projects\portco-proof\</p>
+  </main>
+</body>
+</html>

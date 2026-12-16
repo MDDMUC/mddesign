@@ -392,3 +392,18 @@ Append-only. Newest entries at the **bottom**.
 **Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
 
 **Next:** Present from `https://www.martindrexler.com/presentation`. 2022 schools and students on the Scaling chart stay XXX until Martin has the numbers.
+
+---
+
+## 2026-12-16 — Portco Proof note, then close
+
+**Focus:** Read Parker’s 14 Dec 2026 picks-and-shovels piece, name one offer that uses Martin’s record, file it where a Bewerbungen agent will find it, and make a local visual summary.
+
+**Shipped:**
+- The offer is Portco Proof: €9,500 for ten days, then €2,000 a month, capped at four retainers. Canonical text is `C:\Users\heyma\bewerbungen\side-projects\portco-proof\`.
+- Local view only: `design/portco-proof/index.html`. Served this session at `http://127.0.0.1:4173/design/portco-proof/index.html`. It is outside `site/`, so it is not a route on martindrexler.com.
+- No letter sent. No public page. No new client.
+
+**Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
+
+**Next:** Tonight in the plan is still undone: the noindex sales page, and one letter, only when Martin asks.
