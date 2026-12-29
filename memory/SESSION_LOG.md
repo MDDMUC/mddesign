@@ -407,3 +407,17 @@ Append-only. Newest entries at the **bottom**.
 **Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
 
 **Next:** Tonight in the plan is still undone: the noindex sales page, and one letter, only when Martin asks.
+
+---
+
+## 2026-12-29 — Restore Quantum lower-half animation renderer
+
+**Focus:** Investigate why the Quantum Systems page lost the Blackwave About/experience animations and restore the copied second act without touching Blackwave.
+
+**Shipped:**
+- Restored the missing lower-renderer functions in `site/public/quantum-systems-static/about.js`: life collage, practices, stars, globe/map/city hooks, and the original frame-loop choreography.
+- Corrected the copied Blackwave contracts for one-argument easing and `bw-asset` events; these mismatches had caused the lower frame loop to fail or render NaN positions.
+- Bumped static cache versions in the Quantum page and verified the complete lower content is present in the browser accessibility tree.
+- Blackwave remains untouched. `node --check`, `npm run typecheck`, and escalated `npm run build` pass; build generated all 24 routes including `/quantum-systems`.
+
+**Next:** Review the restored lower-half visuals with Martin, then iterate on any design-level adjustments. Tracking remains deferred.

@@ -1,10 +1,10 @@
 ---
 name: mddesign-presentation
 description: >
-  Build Martin's interview portfolio presentation as a one-scroll browser
-  piece in the Blackwave visual language. Use when he asks for the Wednesday
-  interview piece, a portfolio one-scroll, a presentation site, or
-  /mddesign-presentation.
+  Build a one-scroll in the Blackwave visual language: the interview deck,
+  or a new employer application cloned from the Blackwave page. Use for the
+  Wednesday interview piece, a portfolio one-scroll, a presentation site,
+  Quantum Systems, or /mddesign-presentation.
 ---
 
 # Portfolio presentation
@@ -42,3 +42,16 @@ Phone CSS stays inside the existing breakpoints (700 / 900 / 1100). Do not chang
 - A cold load on the desktop he will use reaches the first headline with no jump and no type-on during the curtain.
 - Desktop and a phone width both hold the longest headline without a clipped mask.
 - Nothing on `/blackwave` changed.
+
+## New employer one-scroll
+
+Quantum Systems is the next one. Wait for Martin's handoff. Do not invent the role, the chapters, or a route.
+
+Build it as a copy, not an edit of Blackwave. The method is in workspace topic `blackwave-build.md`. Short version:
+
+1. Duplicate `site/public/blackwave-static/` to a new static folder. New `site/app/<route>/page.tsx` iframes it the way `site/app/blackwave/page.tsx` iframes `/blackwave-static/index.html` (fixed, inset 0, z-index 80).
+2. Keep the machine: `tokens.css`, `parts.css`, boot (`html.is-booting` until `bw-live`), `smoke.js` type-on only after the curtain, chapter rail, `h1.h-rise`, `prefers-reduced-motion`, one document at every width, phone rules inside 1100 / 900 / 700 / 480.
+3. Replace the employer layer: pitch copy, vessel, COPV, satellite, Falcon, the Blackwave logo trace, PDFs, visit tracking, and the interview crib. Do not point the copy at `/api/blackwave`.
+4. `explode.js` is the scroll clock. If the new story has no vessel, do not keep that scene running behind empty chapters. Cut or replace the clock with the new chapters. Bump `?v=` on every file you change.
+5. Do not edit `site/public/blackwave-static/` or `/blackwave` while the copy is in progress. People still open the live Blackwave page.
+6. Plan chapters before motion. Build one chapter, then look at it at desktop and at 390px.

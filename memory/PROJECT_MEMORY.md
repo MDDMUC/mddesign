@@ -13,6 +13,14 @@ Durable state. Update when facts change; do not put ephemeral chat noise here.
 | Git | `origin` `MDDMUC/mddesign.git` · `main` (Vercel auto-deploy; root directory = `site/`) |
 | Assistant | Grok (design + development), installed 2026-08-31 |
 
+## Application orchestration
+
+- Martin has designated this project session as the main orchestration and organization layer for job applications.
+- A parallel agent is working in `C:\Users\heyma\bewerbungen`; coordinate application-specific writing and artifacts with that folder when requested, while keeping mddesign's portfolio and presentation work coherent.
+- Active application context: Quantum Systems UX/UI Designer (m/f/d), Gilching. Source: https://career.quantum-systems.com/o/uxui-designer-mfd
+- Role evidence to foreground: complex web applications and technical systems; data-heavy dashboards/maps/monitoring/configuration/control interfaces; Figma flows, wireframes, prototypes and production UI; design systems; Product Manager and Software Engineer collaboration; decisions grounded in users, product requirements and technical constraints.
+- Operating split: orchestrator/architect owns strategy, evidence, scope, sequencing, approvals, and memory; Grok executes bounded coding/design packets; Martin owns factual truth and final submission. See `memory/ORCHESTRATOR_PROTOCOL.md` and `memory/CONTEXT_INDEX.md`.
+
 ## Stack
 
 - Next.js 16 App Router, React 19, TypeScript
@@ -80,7 +88,8 @@ Treat **live `site/` as what ships**. Update BRIEF/SYSTEM/CLAUDE/colophon when a
 5. **Doc reconciliation** — SYSTEM §14 / colophon still mention fluid / ChromeStrip in places.
 6. **`/work/archive`** — phase 3. Do not start without Martin.
 7. **Portco Proof note** — local only, `design/portco-proof/index.html`. The words live in `C:\Users\heyma\bewerbungen\side-projects\portco-proof\`. Not a public route. Do not deploy it as the sales page unless Martin asks.
-8. **Interview portfolio one-scroll** — 45 minutes. Public address is `https://www.martindrexler.com/presentation` (same deck as `/presentation/yca/`). **42 slides** as of 2026-12-09. Order: Deep Dive, Today (YCA, Planetarie, Cepres logo), YCA, Planetarie through the close (38), Cepres 39–41, selected-marks wall 42. YCA CSS `presentation.css?v=240`. Planetarie CSS `?v=60`. 2022 school and student counts stay XXX. Do not edit `/work/planetarie` from the deck. Harris medals stay off. Vercel hobby deployment storage is cumulative copies of every deploy (~480 MB each because of `site/public` video); do not delete deck assets to free it.
+8. **Quantum Systems one-scroll** — local route `/quantum-systems` (2026-12-29), iframe of `site/public/quantum-systems-static/`. Quantum chapters 01–06 are followed by the copied white About/credentials, awards, teaching, practices, proof, life, and contact sequence. The Blackwave lower renderer is restored, including globe/map/city/life/practice/stars animation choreography; GHOSTSignal practice card was omitted; no tracking or submission. Blackwave files were not edited. Plan: `memory/QUANTUM_ONE_SCROLL_PLAN.md`.
+9. **Interview portfolio one-scroll** — 45 minutes. Public address is `https://www.martindrexler.com/presentation` (same deck as `/presentation/yca/`). **42 slides** as of 2026-12-09. Order: Deep Dive, Today (YCA, Planetarie, Cepres logo), YCA, Planetarie through the close (38), Cepres 39–41, selected-marks wall 42. YCA CSS `presentation.css?v=240`. Planetarie CSS `?v=60`. 2022 school and student counts stay XXX. Do not edit `/work/planetarie` from the deck. Harris medals stay off. Vercel hobby deployment storage is cumulative copies of every deploy (~480 MB each because of `site/public` video); do not delete deck assets to free it.
 
 ## Design process (installed 2026-08-31)
 

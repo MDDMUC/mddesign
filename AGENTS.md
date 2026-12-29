@@ -4,6 +4,8 @@ Portfolio site for **Martin Drexler**, freelance graphic designer (`hello@martin
 
 Grok is the design and development assistant in this repo. Visual direction is owned by [`design/BRIEF.md`](design/BRIEF.md). Tokens live in [`site/styles/tokens.css`](site/styles/tokens.css). Running-site charter: [`CLAUDE.md`](CLAUDE.md).
 
+The operating split is explicit: the orchestrator/architect owns application strategy, evidence, scope, sequencing, decisions, and durable memory; Grok is the executing coding/design agent; Martin is the factual and final approval authority. See [`memory/ORCHESTRATOR_PROTOCOL.md`](memory/ORCHESTRATOR_PROTOCOL.md) and [`memory/CONTEXT_INDEX.md`](memory/CONTEXT_INDEX.md). Grok receives bounded task packets and does not broaden scope or submit applications.
+
 Hub for current state: [`memory/PROJECT_MEMORY.md`](memory/PROJECT_MEMORY.md). Do **not** add a root `PROJECT.md` — CLAUDE.md forbids extra root-level markdown except operational files.
 
 ---

@@ -1,0 +1,149 @@
+/* Quantum-only layer. Shared frame, boot, rail, and the white about half
+   come from /blackwave-static/parts.css so that half matches Blackwave. */
+
+#about {
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+}
+
+.beat {
+  position: fixed;
+  z-index: 12;
+  left: var(--pad);
+  bottom: var(--pad);
+  margin: 0;
+  pointer-events: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  max-width: 40rem;
+}
+
+.flow span {
+  border: 1px solid var(--hairline);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flow span.is-now {
+  border-color: var(--qs-olive);
+  color: #fff;
+}
+
+.study {
+  margin-top: 1.5rem;
+  width: min(34rem, 100%);
+  border: 1px solid var(--hairline);
+  background: rgba(1, 1, 1, 0.72);
+  padding: 0.9rem;
+}
+
+.study header,
+.study__row,
+.seg {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.study__label {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.study__row {
+  border-top: 1px solid var(--hairline);
+  padding: 0.55rem 0;
+  font-size: 0.875rem;
+}
+
+.study__row strong { font-weight: 500; }
+.study [data-kind] { color: var(--ink-dim); }
+
+.study[data-emphasis="status"] [data-kind="alert"],
+.study[data-emphasis="alerts"] [data-kind="status"] { color: #8d8d8a; }
+.study[data-emphasis="alerts"] [data-kind="alert"] strong { color: var(--qs-olive); }
+
+.seg { justify-content: flex-start; margin: 0.8rem 0; }
+
+.seg button {
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seg button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #010101;
+}
+
+.seg button:focus-visible {
+  outline: 2px solid var(--qs-blue);
+  outline-offset: 2px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.chip {
+  border: 1px solid var(--hairline);
+  padding: 0.7rem;
+  min-height: 4.5rem;
+}
+
+.chip b {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.chip span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+}
+
+.chip.is-warning { border-color: var(--qs-olive); }
+.chip.is-off { color: #8d8d8a; border-color: rgba(255, 255, 255, 0.28); }
+.board[data-density="field"] { grid-template-columns: 1fr 1fr; }
+.board[data-density="room"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1100px) {
+  .board[data-density="room"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .board,
+  .board[data-density="room"],
+  .board[data-density="field"] { grid-template-columns: 1fr; }
+}
