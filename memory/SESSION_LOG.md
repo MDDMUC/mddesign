@@ -538,3 +538,20 @@ Append-only. Newest entries at the **bottom**.
 - Not pushed. Not submitted.
 
 **Next:** Take the next camera note from the percentage readout.
+
+---
+
+## 2026-12-30 — Quantum ride lines locked beside the drones
+
+**Focus:** Put one line on each domain and keep the callout steady, then log and commit. Do not push.
+
+**Shipped:**
+- Air: “Three domains. One picture.” Land: “The environment keeps changing the route.” Sea: “The signal has to hold.”
+- Each line sits upper-left of its drone with a 1px Mosaic leader, Montserrat SemiBold, from the `#story` type tokens.
+- The callout no longer flips sides. Zoom frames that throw the projection are ignored, and the line eases toward the drone.
+- Cache: `parts.css?v=28`, `mission-interface.js?v=69`.
+
+**Open:**
+- Not pushed. Not submitted.
+
+**Next:** Wait for the next percentage note.

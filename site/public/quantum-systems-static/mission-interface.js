@@ -762,10 +762,11 @@ const heroTitle = document.getElementById("hero-title");
 const scrollPct = document.getElementById("scroll-pct");
 const droneLine = document.getElementById("drone-line");
 const droneLines = [
-  { text: "See it as one field.", show: 0.16, hide: 0.32 },
-  { text: "Keep the decision close.", show: 0.46, hide: 0.62 },
-  { text: "Bring the signal forward.", show: 0.78, hide: 0.93 }
+  { text: "Three domains. One picture.", show: 0.16, hide: 0.32, at: "air" },
+  { text: "The environment keeps changing the route.", show: 0.46, hide: 0.62, at: "land" },
+  { text: "The signal has to hold.", show: 0.78, hide: 0.93, at: "sea" }
 ];
+const droneLineText = droneLine ? droneLine.querySelector("span") : null;
 const scrollCue = document.getElementById("scroll-cue");
 
 function dotPing(time, shift) {
@@ -819,21 +820,6 @@ function apply() {
   decisionEcho.quaternion.copy(camera.quaternion);
   const t = reduce ? 0 : openProgress();
   if (scrollPct) scrollPct.textContent = Math.round(t * 100) + "%";
-  if (droneLine) {
-    let line = "";
-    let alpha = 0;
-    droneLines.forEach(function (item) {
-      const enter = smooth(Math.min(1, Math.max(0, (t - item.show) / 0.025)));
-      const leave = 1 - smooth(Math.min(1, Math.max(0, (t - item.hide) / 0.045)));
-      const value = enter * leave;
-      if (value > alpha) {
-        alpha = value;
-        line = item.text;
-      }
-    });
-    droneLine.textContent = line;
-    droneLine.style.opacity = String(alpha);
-  }
   const enter = reduce ? 1 : smooth(Math.min(1, t / 0.07));
   const breath = 0.5 - 0.5 * Math.cos((reduce ? 0 : driftClock.getElapsedTime()) * 0.7);
   wingMat.opacity = enter * (0.42 + 0.58 * breath);
@@ -884,6 +870,25 @@ function apply() {
   mountainCraft.visible = later < 0.85;
   decisionCraft.visible = later < 0.85;
   decisionEcho.visible = later < 0.85;
+  if (droneLine) {
+    let chosen = null;
+    let alpha = 0;
+    droneLines.forEach(function (item) {
+      const enter = smooth(Math.min(1, Math.max(0, (t - item.show) / 0.025)));
+      const leave = 1 - smooth(Math.min(1, Math.max(0, (t - item.hide) / 0.045)));
+      const value = enter * leave;
+      if (value > alpha) {
+        alpha = value;
+        chosen = item;
+      }
+    });
+    if (droneLineText) droneLineText.textContent = chosen ? chosen.text : "";
+    droneLine.style.opacity = String(alpha);
+    if (chosen && alpha > 0.01) {
+      const point = chosen.at === "air" ? airSpot : chosen.at === "land" ? landSpot : signal.position;
+      pinCallout(point, chosen.at, now);
+    }
+  }
   workflow.visible = lift > 0.04 && later < 0.92;
   terrain.position.y = -lift * 0.35;
   const mapOpacity = 1 - flow;
@@ -995,6 +1000,31 @@ function pinTag(el, point) {
   const x = (ndc.x * 0.5 + 0.5) * rect.width + rect.left;
   const y = (-ndc.y * 0.5 + 0.5) * rect.height + rect.top;
   el.style.transform = "translate(" + x + "px, " + y + "px)";
+}
+
+const callout = { x: 0, y: 0, at: "", ready: false };
+let calloutStamp = 0;
+
+function pinCallout(point, at, time) {
+  ndc.copy(point).project(camera);
+  if (ndc.z < 0 || ndc.z > 1) return;
+  const nx = Math.min(1.2, Math.max(-1.2, ndc.x));
+  const ny = Math.min(1.2, Math.max(-1.2, ndc.y));
+  const x = (nx * 0.5 + 0.5) * window.innerWidth;
+  const y = (-ny * 0.5 + 0.5) * window.innerHeight;
+  const dt = Math.min(0.05, Math.max(0, time - calloutStamp));
+  calloutStamp = time;
+  if (!callout.ready || callout.at !== at) {
+    callout.x = x;
+    callout.y = y;
+    callout.at = at;
+    callout.ready = true;
+  } else {
+    const k = 1 - Math.exp(-dt / 0.09);
+    callout.x += (x - callout.x) * k;
+    callout.y += (y - callout.y) * k;
+  }
+  droneLine.style.transform = "translate(" + callout.x.toFixed(2) + "px, " + callout.y.toFixed(2) + "px)";
 }
 
 function placeHeroCrafts(time, fade) {

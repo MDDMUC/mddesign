@@ -198,18 +198,49 @@ html[data-field="about"] .plus-field {
 .drone-line {
   position: fixed;
   z-index: 6;
-  left: var(--pad);
-  bottom: 1.6rem;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
   margin: 0;
-  max-width: 16rem;
   color: var(--qs-ink);
-  font-family: var(--qs-font);
-  font-size: var(--qs-fs-line);
-  font-weight: var(--qs-fw-line);
-  letter-spacing: var(--qs-track-line);
-  line-height: var(--qs-lh-line);
   pointer-events: none;
   opacity: 0;
+}
+
+.drone-line i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70.7px;
+  height: 1px;
+  background: var(--qs-signal);
+  transform-origin: left center;
+  transform: translate(-7px, -7px) rotate(-135deg);
+}
+
+.drone-line span {
+  position: absolute;
+  left: -72px;
+  top: -72px;
+  max-width: 16rem;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-line);
+  font-weight: var(--qs-fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: var(--qs-lh-line);
+  white-space: nowrap;
+  transform: translate(-100%, -50%);
+}
+
+.drone-line[data-side="right"] i {
+  transform: translate(7px, -7px) rotate(-45deg);
+}
+
+.drone-line[data-side="right"] span {
+  left: 72px;
+  top: -72px;
+  transform: translate(0, -50%);
 }
 
 .scroll-pct {

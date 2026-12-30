@@ -3,7 +3,7 @@
 > Rewrite this whole file at session end. Next session reads this first after the protocol.
 
 **Last updated:** 2026-12-30
-**Session:** Quantum landscape ride art-directed and committed. Not pushed. Not submitted.
+**Session:** Quantum ride lines locked beside the drones and committed. Not pushed. Not submitted.
 
 ---
 
@@ -18,16 +18,19 @@
 
 - Signal color is Mosaic `#c8ff00` (`--qs-signal`). Dots, tags, scroll cue, and the percentage use it.
 - Camera between 12% and 34% rides a little closer and lower beside the air drone, then eases back onto the original path by 34%.
-- Land dot starts in the mountain corner at `[-6.0, -6.3]`, just beginning to move when the camera looks down around 38%. It stays 0.16 above the local terrain. Pulse scale is 0.036.
+- Land dot starts in the mountain corner at `[-6.0, -6.3]`, 0.16 above the local terrain. Pulse scale is 0.036.
+- Ride callouts, Montserrat SemiBold, 1px signal leader, always upper-left. The screen position is eased so zoom frames do not kick the line:
+  - Air: “Three domains. One picture.”
+  - Land: “The environment keeps changing the route.”
+  - Sea: “The signal has to hold.”
 - Air drone is a small fixed wing and flies off-frame. Sea dot stays at world scale 0.085. Orange camera path and yellow drone paths are hidden.
-- Hero framing offset is hero-only: look nudge including `y += 2.45`, plus a 5% zoom. Do not retune the ride when nudging the hero.
-- Public quantum-systems.com has no exposed CAD or mesh files. Headline tokens record Montserrat and the published brand colors. Their font zip and render zips were not downloaded.
+- Hero framing offset is hero-only. Do not retune the ride when nudging the hero.
+- Cache: `tokens.css?v=3`, `parts.css?v=28`, `mission-interface.js?v=69`.
 
 ## Next
 
-1. Martin reviews the land corner, the 12–34% camera ease, and the smaller land pulse in the browser.
-2. Further camera notes should use the percentage readout.
-3. Do not restyle `#about`. Do not push unless asked.
+1. Martin names the next percentage if the callout or the ride still needs a nudge.
+2. Do not restyle `#about`. Do not push unless asked.
 
 ## Do not commit
 
