@@ -421,3 +421,20 @@ Append-only. Newest entries at the **bottom**.
 - Blackwave remains untouched. `node --check`, `npm run typecheck`, and escalated `npm run build` pass; build generated all 24 routes including `/quantum-systems`.
 
 **Next:** Review the restored lower-half visuals with Martin, then iterate on any design-level adjustments. Tracking remains deferred.
+
+---
+
+## 2026-12-30 — Quantum one-scroll locked and pushed
+
+**Focus:** Finish the first Quantum Systems one-scroll, match the Blackwave split, restore the missing practice card, lock it, and push.
+
+**Shipped:**
+- `/quantum-systems` iframes `site/public/quantum-systems-static/`. Noindex. No visit tracking. Blackwave files were not edited.
+- Top: six interface-study chapters on the dark field, with the Blackwave loader, frame, rail, and sticky canvas behavior.
+- Bottom: the white about half from Blackwave, including portrait, awards, teaching, practices, quotes, life, and the close. Shared CSS comes from `/blackwave-static/parts.css`.
+- GHOSTSignal is the middle practice card again, between Haimish Studio and Martin Drexler Design.
+- Lock: `logs/DECISIONS.md`, 2026-12-29. First commit: `0cc0d94`.
+
+**Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
+
+**Next:** Chapters 07–11, or a Quantum close and PDF, only when Martin asks. Do not submit the application.
