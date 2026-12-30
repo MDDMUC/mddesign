@@ -555,3 +555,16 @@ Append-only. Newest entries at the **bottom**.
 - Not pushed. Not submitted.
 
 **Next:** Wait for the next percentage note.
+
+---
+
+## 2026-12-30 — Pin the ride leader to the drone
+
+**Focus:** Stop the “Three domains. One picture.” leader from jumping with scroll speed. Commit and push.
+
+**Shipped:**
+- The HTML leader is hidden. The pointer is a scene line from the drone up-left toward the words.
+- It uses the drone mesh position and the camera, not scroll layout.
+- Cache: `parts.css?v=30`, `mission-interface.js?v=72`.
+
+**Next:** Wait for the next percentage note.

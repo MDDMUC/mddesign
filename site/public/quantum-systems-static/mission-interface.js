@@ -20,6 +20,19 @@ const root = new THREE.Group();
 scene.add(root);
 
 const olive = new THREE.LineBasicMaterial({ color: 0xc8ff00 });
+const leaderGeom = new THREE.BufferGeometry();
+leaderGeom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+const leader = new THREE.Line(leaderGeom, new THREE.LineBasicMaterial({
+  color: 0xc8ff00,
+  transparent: true,
+  depthTest: false
+}));
+leader.frustumCulled = false;
+leader.renderOrder = 8;
+leader.visible = false;
+scene.add(leader);
+const leaderA = new THREE.Vector3();
+const leaderDir = new THREE.Vector3();
 const lineMat = new THREE.LineBasicMaterial({ color: 0xd8d8d4 });
 const blue = new THREE.LineBasicMaterial({ color: 0x4d5bff });
 
@@ -884,9 +897,29 @@ function apply() {
     });
     if (droneLineText) droneLineText.textContent = chosen ? chosen.text : "";
     droneLine.style.opacity = String(alpha);
+    leader.visible = false;
     if (chosen && alpha > 0.01) {
-      const point = chosen.at === "air" ? airSpot : chosen.at === "land" ? landSpot : signal.position;
-      pinCallout(point, chosen.at, now);
+      const point = chosen.at === "air" ? mountainCraft.position : chosen.at === "land" ? decisionCraft.position : signal.position;
+      camera.updateMatrixWorld();
+      const e = camera.matrixWorld.elements;
+      leaderDir.set(e[4] - e[0], e[5] - e[1], e[6] - e[2]).normalize();
+      const dist = Math.max(0.5, camera.position.distanceTo(point));
+      const worldPerPx = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) * 0.5) * dist / Math.max(1, canvas.clientHeight);
+      const arr = leaderGeom.attributes.position.array;
+      leaderA.copy(point).addScaledVector(leaderDir, 10 * worldPerPx);
+      arr[0] = leaderA.x;
+      arr[1] = leaderA.y;
+      arr[2] = leaderA.z;
+      leaderA.copy(point).addScaledVector(leaderDir, 60 * worldPerPx);
+      arr[3] = leaderA.x;
+      arr[4] = leaderA.y;
+      arr[5] = leaderA.z;
+      leaderGeom.attributes.position.needsUpdate = true;
+      leader.material.opacity = alpha;
+      leader.visible = true;
+      ndc.copy(point).project(camera);
+      droneLine.style.left = (ndc.x * 0.5 + 0.5) * 100 + "%";
+      droneLine.style.top = (-ndc.y * 0.5 + 0.5) * 100 + "%";
     }
   }
   workflow.visible = lift > 0.04 && later < 0.92;
@@ -1002,30 +1035,7 @@ function pinTag(el, point) {
   el.style.transform = "translate(" + x + "px, " + y + "px)";
 }
 
-const callout = { x: 0, y: 0, at: "", ready: false };
-let calloutStamp = 0;
 
-function pinCallout(point, at, time) {
-  ndc.copy(point).project(camera);
-  if (ndc.z < 0 || ndc.z > 1) return;
-  const nx = Math.min(1.2, Math.max(-1.2, ndc.x));
-  const ny = Math.min(1.2, Math.max(-1.2, ndc.y));
-  const x = (nx * 0.5 + 0.5) * window.innerWidth;
-  const y = (-ny * 0.5 + 0.5) * window.innerHeight;
-  const dt = Math.min(0.05, Math.max(0, time - calloutStamp));
-  calloutStamp = time;
-  if (!callout.ready || callout.at !== at) {
-    callout.x = x;
-    callout.y = y;
-    callout.at = at;
-    callout.ready = true;
-  } else {
-    const k = 1 - Math.exp(-dt / 0.09);
-    callout.x += (x - callout.x) * k;
-    callout.y += (y - callout.y) * k;
-  }
-  droneLine.style.transform = "translate(" + callout.x.toFixed(2) + "px, " + callout.y.toFixed(2) + "px)";
-}
 
 function placeHeroCrafts(time, fade) {
   const lanes = [

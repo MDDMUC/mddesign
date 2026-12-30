@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="tokens.css?v=3" />
   <link rel="stylesheet" href="/blackwave-static/parts.css?v=234" />
-  <link rel="stylesheet" href="parts.css?v=28" />
+  <link rel="stylesheet" href="parts.css?v=30" />
   <script>
     document.documentElement.classList.add("is-booting");
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -65,9 +65,13 @@
   <main>
     <div id="story">
       <div class="plus-field" id="plus-field" aria-hidden="true"></div>
-      <div class="film"><canvas id="view" class="bg-vessel" aria-hidden="true"></canvas></div>
+      <div class="film">
+        <canvas id="view" class="bg-vessel" aria-hidden="true"></canvas>
+        <div class="vessel-overlay">
+          <p class="drone-line" id="drone-line" aria-hidden="true"><i></i><span></span></p>
+        </div>
+      </div>
       <p class="scroll-pct" id="scroll-pct" aria-hidden="true">0%</p>
-      <p class="drone-line" id="drone-line" aria-hidden="true"><i></i><span></span></p>
       <div class="craft-tags" id="craft-tags" hidden>
         <div class="craft-tag" id="tag-air"><span>air</span><i></i></div>
         <div class="craft-tag" id="tag-land"><span>land</span><i></i></div>
@@ -1087,7 +1091,7 @@
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="mission-interface.js?v=69"></script>
+  <script type="module" src="mission-interface.js?v=72"></script>
   <script type="module" src="about.js?v=2"></script>
   <script src="end-field.js?v=1"></script>
   <script>

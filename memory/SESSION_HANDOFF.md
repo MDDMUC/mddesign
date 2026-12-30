@@ -19,13 +19,13 @@
 - Signal color is Mosaic `#c8ff00` (`--qs-signal`). Dots, tags, scroll cue, and the percentage use it.
 - Camera between 12% and 34% rides a little closer and lower beside the air drone, then eases back onto the original path by 34%.
 - Land dot starts in the mountain corner at `[-6.0, -6.3]`, 0.16 above the local terrain. Pulse scale is 0.036.
-- Ride callouts, Montserrat SemiBold, 1px signal leader, always upper-left. The screen position is eased so zoom frames do not kick the line:
+- Ride callouts, Montserrat SemiBold. The 1px signal leader is drawn in the scene on the drone, up-left, and is not tied to scroll speed:
   - Air: “Three domains. One picture.”
   - Land: “The environment keeps changing the route.”
   - Sea: “The signal has to hold.”
 - Air drone is a small fixed wing and flies off-frame. Sea dot stays at world scale 0.085. Orange camera path and yellow drone paths are hidden.
 - Hero framing offset is hero-only. Do not retune the ride when nudging the hero.
-- Cache: `tokens.css?v=3`, `parts.css?v=28`, `mission-interface.js?v=69`.
+- Cache: `tokens.css?v=3`, `parts.css?v=30`, `mission-interface.js?v=72`.
 
 ## Next
 

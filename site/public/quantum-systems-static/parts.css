@@ -195,9 +195,17 @@ html[data-field="about"] .plus-field {
   font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
 }
 
-.drone-line {
-  position: fixed;
+.vessel-overlay {
+  position: sticky;
+  top: 0;
   z-index: 6;
+  height: 100svh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+
+.drone-line {
+  position: absolute;
   left: 0;
   top: 0;
   width: 0;
@@ -209,14 +217,7 @@ html[data-field="about"] .plus-field {
 }
 
 .drone-line i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 70.7px;
-  height: 1px;
-  background: var(--qs-signal);
-  transform-origin: left center;
-  transform: translate(-7px, -7px) rotate(-135deg);
+  display: none;
 }
 
 .drone-line span {
