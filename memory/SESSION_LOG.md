@@ -568,3 +568,60 @@ Append-only. Newest entries at the **bottom**.
 - Cache: `parts.css?v=30`, `mission-interface.js?v=72`.
 
 **Next:** Wait for the next percentage note.
+
+
+## 2026-12-30 - Refocus Quantum section 02 on the user
+
+**Focus:** Replace a generic invented operator sequence with a job-grounded design-method story.
+
+**Shipped:**
+- Locked section 02 headline as `Always start with the user.`
+- Reframed section content around translating a user goal, product requirement, and engineering constraint into a clear UX flow, as stated in the job description.
+- Added a non-boxed spatial diagram proposal to the Grok handoff. It is an illustrative design method, not Quantum's claimed workflow; exact 3D forms remain open for live art direction.
+
+**Next:** Grok implements the hero-to-section-02 prototype from the written packet after Martin hands it over; Martin art-directs the browser pass.
+
+
+## 2026-12-30 - Refine Quantum section 02 headline
+
+**Focus:** Make the user-centered purpose of the 2D transition explicit in the section headline.
+
+**Shipped:**
+- Refined the section 02 headline to `The user's goal shapes the view.`
+- Updated the Quantum top-five handoff and decision log. The 2D map transition is now explicitly tied to the user's goal determining what the interface brings into focus.
+- No site code changed.
+
+**Next:** Grok can use the updated headline in the section 01-02 prototype; Martin will art-direct the visual pass.
+
+
+## 2026-12-30 - Lock Quantum sections 03-05 content direction
+
+**Focus:** Define the final three section headlines and principle-led content without inventing Quantum's interface.
+
+**Shipped:**
+- Locked section 03 as `Give every signal context.`: explain information through source and relationships.
+- Locked section 04 as `Make the next action clear.`: show hierarchy from context to attention to available action.
+- Locked section 05 as `Build patterns that scale.`: show reusable design patterns adapting to product constraints and information density.
+- Updated `memory/QUANTUM_TOP_FIVE_HANDOFF.md`, `logs/DECISIONS.md`, `memory/PROJECT_MEMORY.md`, and `memory/CONTEXT_INDEX.md`.
+- Kept the content principle-led and abstract because Quantum's actual interface/workflows are not known. No site code changed.
+
+**Next:** Discuss what abstract material belongs in each section, then let Grok implement the approved prototype and Martin art-direct it in the browser.
+
+## 2026-12-31 — Quantum sections 2–5, then close
+
+**Focus:** Finish the top half of the Quantum one-scroll after the locked section 1 ride. Log, commit, and push. Do not submit.
+
+**Shipped:**
+- Section 1 ends overhead, edge to edge. The dot field fades into `satellite-topo.jpg` with **Always start with the user.** A light public-screen chrome follows: view settings, Swarm Delta, minimap, aircraft marker. No town names, no detection plot.
+- Section 3 is a pinned scrub. The bar fills and the step changes: Wide look, Air, Land, Water, Report. The source diagram highlights the active one.
+- Section 4 is the shorter scrub: The rest stays, One comes forward, Look closer. Signal-green bar.
+- Section 5 is the close, replacing “Build patterns that scale.” First: **A clearer interface pays for itself.** Sources: McKinsey 2018 and BMJ Quality & Safety 2020, named as studies of other fields. Then: **A faster, clearer decision is a life.**
+- Headline rise on the single lines matches the Blackwave mask.
+- Cache at push: `parts.css?v=45`, `mission-interface.js?v=106`.
+- Decision log records the section 05 close.
+
+**Open:**
+- Martin still art-directs the scrub spacing and the source diagram.
+- Not submitted. `#about` and Blackwave were not edited.
+
+**Next:** Wait for Martin’s notes on sections 3 and 4 before adding more interface.

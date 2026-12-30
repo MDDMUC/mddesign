@@ -33,6 +33,17 @@ leader.visible = false;
 scene.add(leader);
 const leaderA = new THREE.Vector3();
 const leaderDir = new THREE.Vector3();
+const joinGeom = new THREE.BufferGeometry();
+joinGeom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3));
+const joinLine = new THREE.Line(joinGeom, new THREE.LineBasicMaterial({
+  color: 0xc8ff00,
+  transparent: true,
+  depthTest: false
+}));
+joinLine.frustumCulled = false;
+joinLine.renderOrder = 6;
+joinLine.visible = false;
+scene.add(joinLine);
 const lineMat = new THREE.LineBasicMaterial({ color: 0xd8d8d4 });
 const blue = new THREE.LineBasicMaterial({ color: 0x4d5bff });
 
@@ -111,8 +122,15 @@ const N = 190;
 const terrain = new THREE.Group();
 root.add(terrain);
 
+function topoScale(y, coast) {
+  if (coast > 0.28 || y < 0.35) return 1;
+  const t = smoothstep(0.55, 2.2, y);
+  return lerp(1, 4.2, t * t);
+}
+
 const dotPos = [];
 const dotCol = [];
+const dotTopo = [];
 const tone = new THREE.Color();
 for (let iz = 0; iz <= N; iz++) {
   for (let ix = 0; ix <= N; ix++) {
@@ -127,13 +145,31 @@ for (let iz = 0; iz <= N; iz++) {
     tone.setRGB(shade * 0.93, shade * 0.91, shade * 0.96);
     dotPos.push(x, y, z);
     dotCol.push(tone.r, tone.g, tone.b);
+    dotTopo.push(topoScale(y, coast));
   }
+}
+
+function attachTopoSize(material) {
+  material.customProgramCacheKey = function () { return "topo-size"; };
+  material.onBeforeCompile = function (shader) {
+    shader.uniforms.uTopo = { value: 0 };
+    material.userData.shader = shader;
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <common>",
+      "#include <common>\nattribute float aTopo;\nuniform float uTopo;"
+    );
+    shader.vertexShader = shader.vertexShader.replace(
+      "gl_PointSize = size;",
+      "gl_PointSize = size * mix(1.0, aTopo, uTopo);"
+    );
+  };
 }
 
 const dots = new THREE.Points(
   new THREE.BufferGeometry()
     .setAttribute("position", new THREE.Float32BufferAttribute(dotPos, 3))
-    .setAttribute("color", new THREE.Float32BufferAttribute(dotCol, 3)),
+    .setAttribute("color", new THREE.Float32BufferAttribute(dotCol, 3))
+    .setAttribute("aTopo", new THREE.Float32BufferAttribute(dotTopo, 1)),
   new THREE.PointsMaterial({
     map: dotMap,
     vertexColors: true,
@@ -144,7 +180,46 @@ const dots = new THREE.Points(
     sizeAttenuation: true
   })
 );
+attachTopoSize(dots.material);
 terrain.add(dots);
+
+const detailPos = [];
+const detailCol = [];
+const detailTopo = [];
+for (let iz = 0; iz <= N; iz += 2) {
+  for (let ix = 0; ix <= N; ix += 2) {
+    const x = -SPAN + ((ix + 0.5) / N) * SPAN * 2;
+    const z = -SPAN + ((iz + 0.5) / N) * SPAN * 2;
+    if (x > SPAN || z > SPAN) continue;
+    const y = heightAt(x, z);
+    const coast = smoothstep(1.6, 4.4, z);
+    if (coast > 0.22 || y < 0.85) continue;
+    const patch = fbm(x * 1.8 + 12, z * 1.8);
+    const shade = 0.28 + patch * 0.5 + clamp01(y / 2.4) * 0.22;
+    tone.setRGB(shade * 0.93, shade * 0.91, shade * 0.96);
+    detailPos.push(x, y, z);
+    detailCol.push(tone.r, tone.g, tone.b);
+    detailTopo.push(topoScale(y, coast));
+  }
+}
+const detail = new THREE.Points(
+  new THREE.BufferGeometry()
+    .setAttribute("position", new THREE.Float32BufferAttribute(detailPos, 3))
+    .setAttribute("color", new THREE.Float32BufferAttribute(detailCol, 3))
+    .setAttribute("aTopo", new THREE.Float32BufferAttribute(detailTopo, 1)),
+  new THREE.PointsMaterial({
+    map: dotMap,
+    vertexColors: true,
+    size: 0.085,
+    transparent: true,
+    opacity: 0,
+    alphaTest: 0.04,
+    depthWrite: false,
+    sizeAttenuation: true
+  })
+);
+attachTopoSize(detail.material);
+terrain.add(detail);
 
 const groundN = 80;
 const groundPos = [];
@@ -170,6 +245,39 @@ terrain.add(new THREE.Mesh(
   groundGeom,
   new THREE.MeshBasicMaterial({ color: 0x2a272c, side: THREE.DoubleSide })
 ));
+
+const topoMap = new THREE.TextureLoader().load("satellite-topo.jpg");
+topoMap.colorSpace = THREE.SRGBColorSpace;
+topoMap.anisotropy = 8;
+const SAT_ASPECT = 1792 / 1008;
+
+const topoMat = new THREE.MeshBasicMaterial({
+  map: topoMap,
+  transparent: true,
+  opacity: 0,
+  depthWrite: false,
+  side: THREE.DoubleSide
+});
+topoMat.depthTest = false;
+topoMat.onBeforeCompile = function (shader) {
+  shader.uniforms.uTime = { value: 0 };
+  shader.fragmentShader = "uniform float uTime;\n" + shader.fragmentShader.replace(
+    "#include <map_fragment>",
+    "#include <map_fragment>\n" +
+    "float grain = fract(sin(dot(gl_FragCoord.xy + uTime * vec2(17.0, 9.0), vec2(12.9898, 78.233))) * 43758.5453);\n" +
+    "float patch = fract(sin(dot(floor(vMapUv * vec2(14.0, 9.0)), vec2(27.1, 91.7))) * 43758.5453);\n" +
+    "float spot = smoothstep(0.78, 0.9, patch) * step(0.55, fract(grain + uTime));\n" +
+    "diffuseColor.rgb += (grain - 0.5) * 0.18 * spot;"
+  );
+  topoMat.userData.shader = shader;
+};
+const topo = new THREE.Mesh(new THREE.PlaneGeometry(SPAN * 2, SPAN * 2), topoMat);
+topo.rotation.x = -Math.PI / 2;
+topo.scale.x = SAT_ASPECT;
+topo.position.y = 0.2;
+topo.renderOrder = 12;
+topo.visible = false;
+scene.add(topo);
 const groundBase = new Float32Array(groundPos);
 
 const dotBase = new Float32Array(dotPos);
@@ -304,11 +412,10 @@ root.add(panel);
 const beatEl = document.getElementById("beat");
 const beats = [
   { id: "open", label: "01  Decision" },
-  { id: "workflow", label: "02  Workflow" },
-  { id: "systems", label: "03  One picture" },
-  { id: "signal", label: "04  Signal" },
-  { id: "explain", label: "05  Explain" },
-  { id: "surface", label: "06  One rule" }
+  { id: "workflow", label: "02  User" },
+  { id: "context", label: "03  Context" },
+  { id: "action", label: "04  Action" },
+  { id: "patterns", label: "05  Close" }
 ];
 
 const spun = { pos: new THREE.Vector3(18.03, 16.2, -18.03), look: new THREE.Vector3(0, 0.35, 0.4) };
@@ -760,6 +867,23 @@ function sectionT(id) {
   return clamp01(1 - (rect.top - mid * 0.15) / (window.innerHeight * 0.9));
 }
 
+function onScreen(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const rect = el.getBoundingClientRect();
+  const view = window.innerHeight || 1;
+  const overlap = Math.min(rect.bottom, view) - Math.max(rect.top, 0);
+  return clamp01(overlap / view);
+}
+
+function through(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const rect = el.getBoundingClientRect();
+  const total = Math.max(1, rect.height - window.innerHeight);
+  return clamp01(-rect.top / total);
+}
+
 function openProgress() {
   const el = document.getElementById("open");
   if (!el) return 0;
@@ -770,6 +894,50 @@ function openProgress() {
 
 const look = new THREE.Vector3();
 const cam = new THREE.Vector3();
+const topPos = new THREE.Vector3();
+const fromQuat = new THREE.Quaternion();
+const toQuat = new THREE.Quaternion();
+const stationEl = document.getElementById("station");
+const satEl = document.getElementById("sat");
+const satStatic = document.getElementById("sat-static");
+const satNoise = [
+  [0.18, 0.22, 0.14, 0.1],
+  [0.58, 0.14, 0.12, 0.16],
+  [0.36, 0.62, 0.18, 0.09],
+  [0.72, 0.48, 0.1, 0.12]
+];
+
+function paintSatNoise(time) {
+  if (!satStatic || !satEl || Number(satEl.style.opacity) < 0.04) return;
+  const ctx = satStatic.getContext("2d");
+  const w = satStatic.width;
+  const h = satStatic.height;
+  ctx.clearRect(0, 0, w, h);
+  satNoise.forEach(function (patch, index) {
+    const x = Math.floor(patch[0] * w);
+    const y = Math.floor(patch[1] * h);
+    const pw = Math.floor(patch[2] * w);
+    const ph = Math.floor(patch[3] * h);
+    const flick = Math.sin(time * 18 + index * 2.1) > 0.2;
+    if (!flick) return;
+    for (let i = 0; i < 70; i++) {
+      const px = x + Math.floor(Math.random() * pw);
+      const py = y + Math.floor(Math.random() * ph);
+      const g = 40 + Math.floor(Math.random() * 180);
+      ctx.fillStyle = "rgba(" + g + "," + g + "," + g + ",0.45)";
+      ctx.fillRect(px, py, 2, 1);
+    }
+  });
+}
+
+function fitDistance() {
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) * 0.5);
+  const planeD = SPAN * 2;
+  const planeW = planeD * SAT_ASPECT;
+  const distH = planeD * 0.5 / half;
+  const distW = planeW * 0.5 / half / Math.max(0.5, camera.aspect || 1);
+  return Math.min(distH, distW);
+}
 let frameProgress = 0;
 const heroTitle = document.getElementById("hero-title");
 const scrollPct = document.getElementById("scroll-pct");
@@ -793,6 +961,83 @@ function dotPing(time, shift) {
 }
 
 const ndc = new THREE.Vector3();
+
+const satCorner = new THREE.Vector3();
+
+const satUi = document.getElementById("sat-ui");
+const sourcesEl = document.getElementById("sources");
+
+const contextBeats = [
+  ["Wide look.", "A broad picture arrives first. It is not the only picture."],
+  ["Air.", "One source, from above the terrain."],
+  ["Land.", "Another, from the ground."],
+  ["Water.", "A third, from the surface."],
+  ["Report.", "And a written note. Five origins. One place."]
+];
+const actionBeats = [
+  ["The rest stays.", "Context does not leave to make the action loud."],
+  ["One comes forward.", "The wide look carries the next decision."],
+  ["Look closer.", "That is the action. The other sources remain."]
+];
+const sourceOrder = ["wide", "air", "land", "water", "report"];
+
+function scrubBeat(id, beats) {
+  const t = through(id);
+  const n = beats.length;
+  const index = Math.min(n - 1, Math.floor(t * n));
+  const title = document.getElementById(id + "-title");
+  const line = document.getElementById(id + "-line");
+  const fill = document.getElementById(id + "-fill");
+  const steps = document.getElementById(id + "-steps");
+  if (title && title.textContent !== beats[index][0]) title.textContent = beats[index][0];
+  if (line && line.textContent !== beats[index][1]) line.textContent = beats[index][1];
+  if (fill) fill.style.width = (t * 100) + "%";
+  if (steps) {
+    Array.prototype.forEach.call(steps.children, function (item, i) {
+      item.classList.toggle("is-on", i === index);
+    });
+  }
+  return index;
+}
+
+function placeSources() {
+  if (!sourcesEl) return;
+  const contextT = through("context");
+  const actionT = through("action");
+  const step = Math.min(sourceOrder.length - 1, Math.floor(contextT * sourceOrder.length));
+  const inAction = actionT > 0.02;
+  const leave = smooth(Math.min(1, Math.max(0, through("patterns") / 0.16)));
+  const show = Math.max(
+    smooth(Math.min(1, Math.max(0, contextT / 0.08))),
+    smooth(Math.min(1, Math.max(0, actionT / 0.08)))
+  ) * (1 - leave);
+  sourcesEl.style.opacity = String(show);
+  sourcesEl.querySelectorAll("[data-source]").forEach(function (node) {
+    const name = node.getAttribute("data-source");
+    const order = sourceOrder.indexOf(name);
+    const drawn = inAction ? 1 : (order <= step ? 1 : 0.15);
+    const dim = inAction ? (name === "wide" ? 0 : 0.78) : (order === step ? 0 : 0.62);
+    if (node.tagName === "line") {
+      node.style.strokeDashoffset = String(1 - drawn);
+      node.style.stroke = inAction && name === "wide" ? "#c8ff00" : "#d8d8d4";
+    }
+    node.style.opacity = String(drawn * (1 - dim));
+  });
+  const hub = document.getElementById("source-hub");
+  const act = document.getElementById("source-act");
+  if (hub) hub.style.opacity = String(show);
+  if (act) act.style.opacity = String(inAction && actionT > 0.66 ? 1 : 0);
+  scrubBeat("context", contextBeats);
+  scrubBeat("action", actionBeats);
+}
+const satTitle = satEl ? satEl.querySelector(".sat__title") : null;
+
+function placeSat(opacity, ui) {
+  if (!satEl) return;
+  satEl.style.opacity = String(opacity);
+  if (satTitle) satTitle.style.opacity = String(1 - ui);
+  if (satUi) satUi.style.opacity = String(opacity > 0.04 ? ui : 0);
+}
 
 function frameFade(point) {
   ndc.copy(point);
@@ -818,15 +1063,50 @@ function waterReveal(t) {
 function apply() {
   frameProgress = openProgress();
   const flow = smooth(sectionT("workflow"));
-  const later = smooth(Math.max(sectionT("systems"), sectionT("signal"), sectionT("explain"), sectionT("surface")));
+  const later = smooth(Math.max(sectionT("context"), sectionT("action"), sectionT("patterns")));
   let pose = introPose(reduce ? 0 : openProgress());
-  const flowBlend = flow * (1 - later);
-  cam.copy(pose.pos).lerp(workflowPose.pos, flowBlend);
-  look.copy(pose.look).lerp(workflowPose.look, flowBlend);
-  cam.lerp(laterPose.pos, later);
-  look.lerp(laterPose.look, later);
+  cam.copy(pose.pos);
+  look.copy(pose.look);
+  camera.up.set(0, 1, 0);
   camera.position.copy(cam);
   camera.lookAt(look);
+  const aboutCover = onScreen("about");
+  const section2 = onScreen("workflow");
+  const section3 = Math.max(onScreen("context"), onScreen("action"), onScreen("patterns"));
+  const flat = Math.max(flow, section3) * (1 - aboutCover);
+  const overhead = smooth(Math.min(1, flat / 0.55));
+  const hold = (1 - clamp01(aboutCover / 0.35));
+  const topoFade = smooth(Math.min(1, Math.max(0, (through("workflow") - 0.04) / 0.62))) * hold * (1 - later);
+  const uiFade = smooth(Math.min(1, Math.max(0, (through("workflow") - 0.64) / 0.16))) * (1 - later) * hold;
+  if (overhead > 0.001) {
+    fromQuat.copy(camera.quaternion);
+    const height = fitDistance();
+    topPos.set(0, height, 0);
+    camera.up.set(0, 0, -1);
+    camera.position.copy(topPos);
+    camera.lookAt(0, 0, 0);
+    toQuat.copy(camera.quaternion);
+    camera.up.set(0, 1, 0);
+    camera.position.lerpVectors(cam, topPos, overhead);
+    camera.quaternion.copy(fromQuat).slerp(toQuat, overhead);
+  }
+  terrain.scale.x = lerp(1, SAT_ASPECT, overhead);
+  terrain.updateMatrixWorld(true);
+  topo.visible = false;
+  placeSat(topoFade, uiFade);
+  placeSources();
+  const closePay = document.getElementById("close-pay");
+  const closeLife = document.getElementById("close-life");
+  const closeSource = document.getElementById("close-source");
+  if (closePay && closeLife && closeSource && !reduce) {
+    const turn = smooth(Math.min(1, Math.max(0, (through("patterns") - 0.22) / 0.18)));
+    closePay.style.opacity = String(1 - turn);
+    closeSource.style.opacity = String(1 - turn);
+    closeLife.style.opacity = "1";
+    const lifeLine = closeLife.querySelector(".h-line");
+    if (lifeLine) lifeLine.style.setProperty("--rise", turn.toFixed(3));
+  }
+
   signal.quaternion.copy(camera.quaternion);
   signalEcho.quaternion.copy(camera.quaternion);
   decisionCraft.quaternion.copy(camera.quaternion);
@@ -848,24 +1128,14 @@ function apply() {
   decisionEcho.material.uniforms.uAlpha.value = echo.alpha * groundIn * rideOut;
   signal.material.uniforms.uAlpha.value = ping.alpha * sea * rideOut;
   signalEcho.material.uniforms.uAlpha.value = echo.alpha * sea * rideOut;
-  const titleFade = String(1 - smooth(Math.min(1, Math.max(0, (t - 0.135) / 0.025))));
+  const titleFade = String(1 - smooth(Math.min(1, Math.max(0, (t - 0.075) / 0.025))));
   if (heroTitle) heroTitle.style.opacity = titleFade;
   if (scrollCue) scrollCue.style.opacity = titleFade;
 
-  const lift = flowBlend;
-  stageNodes.forEach(function (node, i) {
-    const anchor = stageAnchors[i];
-    const from = i === 0 ? signalAt : anchor.clone().setY(heightAt(anchor.x, anchor.z));
-    node.position.lerpVectors(from, anchor, lift);
-  });
-  const linkPos = linkGeom.attributes.position;
-  for (let i = 0; i < stageCount; i++) {
-    linkPos.setXYZ(i, stageNodes[i].position.x, stageNodes[i].position.y, stageNodes[i].position.z);
-  }
-  linkPos.needsUpdate = true;
+
   placeDrones(reduce ? 0 : openProgress());
   signalAt.copy(waterSpot);
-  signal.position.lerpVectors(signalAt, stageAnchors[0], lift);
+  signal.position.copy(signalAt);
   if (!reduce) {
     mountainCraft.position.copy(airSpot);
     mountainCraft.lookAt(airAhead);
@@ -878,6 +1148,24 @@ function apply() {
   decisionEcho.position.copy(decisionCraft.position);
   signal.scale.set(0.085 * ping.scale, 0.085 * ping.scale, 1);
   signalEcho.scale.set(0.085 * echo.scale, 0.085 * echo.scale, 1);
+  const airLink = smooth(Math.min(1, Math.max(0, (t - 0.34) / 0.1)));
+  const seaLink = smooth(Math.min(1, Math.max(0, (t - 0.70) / 0.12)));
+  const linkFade = airLink * rideOut * (1 - flow);
+  const joinPos = joinGeom.attributes.position.array;
+  const landJoin = leaderA.copy(mountainCraft.position).lerp(decisionCraft.position, airLink);
+  joinPos[0] = mountainCraft.position.x;
+  joinPos[1] = mountainCraft.position.y;
+  joinPos[2] = mountainCraft.position.z;
+  joinPos[3] = landJoin.x;
+  joinPos[4] = landJoin.y;
+  joinPos[5] = landJoin.z;
+  const seaJoin = landJoin.clone().lerp(signal.position, airLink >= 1 ? seaLink : 0);
+  joinPos[6] = seaJoin.x;
+  joinPos[7] = seaJoin.y;
+  joinPos[8] = seaJoin.z;
+  joinGeom.attributes.position.needsUpdate = true;
+  joinLine.material.opacity = linkFade;
+  joinLine.visible = linkFade > 0.01;
   signal.visible = later < 0.85;
   signalEcho.visible = later < 0.85;
   mountainCraft.visible = later < 0.85;
@@ -897,6 +1185,7 @@ function apply() {
     });
     if (droneLineText) droneLineText.textContent = chosen ? chosen.text : "";
     droneLine.style.opacity = String(alpha);
+    if (plusField) plusField.style.opacity = String(1 - 0.5 * alpha);
     leader.visible = false;
     if (chosen && alpha > 0.01) {
       const point = chosen.at === "air" ? mountainCraft.position : chosen.at === "land" ? decisionCraft.position : signal.position;
@@ -922,19 +1211,36 @@ function apply() {
       droneLine.style.top = (-ndc.y * 0.5 + 0.5) * 100 + "%";
     }
   }
-  workflow.visible = lift > 0.04 && later < 0.92;
-  terrain.position.y = -lift * 0.35;
-  const mapOpacity = 1 - flow;
+  workflow.visible = false;
+  terrain.position.y = 0;
+  const mapOpacity = (1 - later) * (1 - topoFade);
   terrain.traverse(function (obj) {
-    if (!obj.material) return;
+    if (!obj.material || obj === detail) return;
     obj.material.transparent = true;
+    obj.material.depthWrite = mapOpacity > 0.98;
     obj.material.opacity = mapOpacity;
   });
+  if (dots.material.userData.shader) dots.material.userData.shader.uniforms.uTopo.value = overhead;
+  if (detail.material.userData.shader) detail.material.userData.shader.uniforms.uTopo.value = 1;
+  detail.material.opacity = mapOpacity * overhead;
+  if (section2 > 0.04) {
+    wingMat.opacity = 0;
+    joinLine.visible = false;
+    leader.visible = false;
+    mountainCraft.visible = false;
+    decisionCraft.visible = false;
+    decisionEcho.visible = false;
+    signal.visible = false;
+    signalEcho.visible = false;
+    if (droneLine) droneLine.style.opacity = "0";
+    if (heroTitle) heroTitle.style.opacity = "0";
+    if (scrollCue) scrollCue.style.opacity = "0";
+    if (scrollPct) scrollPct.style.opacity = "0";
+    if (plusField) plusField.style.opacity = "1";
+  }
 
-  nodes.visible = later > 0.08;
-  panel.visible = later > 0.2;
-  panel.position.x = 2.8 - Math.max(sectionT("signal"), sectionT("explain"), sectionT("surface")) * 1.5;
-  panel.scale.setScalar(0.72 + sectionT("surface") * 0.35);
+  nodes.visible = false;
+  panel.visible = false;
 
   let current = beats[0];
   beats.forEach(function (beat) {
@@ -1180,11 +1486,12 @@ function paint() {
         restGround();
         hideHeroCrafts();
       }
-      driftDots(time);
+      if (smooth(sectionT("workflow")) < 0.01) driftDots(time);
     }
   } else {
     apply();
   }
+  paintSatNoise(driftClock.getElapsedTime());
   renderer.render(scene, camera);
   if (!reduce) requestAnimationFrame(paint);
 }

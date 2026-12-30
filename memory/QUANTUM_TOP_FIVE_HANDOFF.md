@@ -23,12 +23,26 @@ Build the Quantum Systems half as five distinct chapters in one continuous, eleg
 | Section | Headline | What it demonstrates | 3D object / animation |
 |---|---|---|---|
 | 01 | **Make the next decision visible.** | The promise: complex context can become a clear next action. | The wireframe landscape resolves from sea to alpine terrain. One area gains visual priority, then settles into the opening interface state. |
-| 02 | **Start with the workflow.** | Product thinking begins with the operator's sequence of work. | The terrain grid lifts into a sequence of connected stages: plan, configure, monitor, act, review. One stage becomes active as the camera travels through the same world. |
-| 03 | **Many systems. One picture.** | Multiple information sources can be organized into a coherent view. | Distinct abstract nodes emerge around the terrain and connect to a shared interface plane. Keep labels generic and visibly within the invented study. |
-| 04 | **Put signal before noise.** | Hierarchy makes state, exception, and next action legible. | Dense contour/data lines recede. A status, one alert, its source, and the next action resolve in sequence. |
-| 05 | **Make the system explain itself.** | States, dependencies, and reusable components can clarify constraints across different densities. | The interface plane unfolds into modular status/configuration components; a dependency becomes visible; the same components recompose into compact field and larger room densities without changing their meaning. |
+| 02 | **The user's goal shapes the view.** | Show how the designer begins with a user goal and reconciles product and engineering constraints into a clear flow. | The hero signal becomes a user-goal marker. Three non-boxed spatial line systems or planes - user need, product requirement, engineering constraint - converge into a clear task flow. One illustrative dependency changes the path; a short rationale makes the choice legible. |
+| 03 | **Give every signal context.** | Information becomes understandable when its source and relationships are clear. | Abstract signals and sources organize into a coherent structure, without depicting Quantum's actual interface. |
+| 04 | **Make the next action clear.** | A clear hierarchy helps users distinguish context, what needs attention, and what they can do. | One signal comes into focus while its supporting context stays visible. Show hierarchy without inventing Quantum data or controls. |
+| 05 | **Build patterns that scale.** | Reusable patterns help maintain consistency as products, workflows, and constraints grow. | Abstract states and layouts adapt across contexts, suggesting a scalable design system without implying specific Quantum components. |
 
 All five headlines and their narrative roles are locked. The object/animation descriptions in the table are concept-level direction, not production-ready 3D specifications.
+
+## Section 02 visual direction - proposal for the prototype
+
+The job description explicitly emphasizes turning complex user workflows, product requirements, and technical constraints into clear UX, with design work spanning users, Product, and Engineering. Section 02 should show that design method. It must not present an invented operator procedure as Quantum's actual workflow.
+
+**Proposed composition:** the hero's final signal becomes a marker for one clearly invented user goal. The camera reframes from terrain toward a spatial diagram. Three open line fields or planes enter with the labels `USER NEED`, `PRODUCT REQUIREMENT`, and `ENGINEERING CONSTRAINT`. Their relationships shape one readable flow. A single illustrative dependency bends or branches the flow; an adjacent note explains the design decision. The path then resolves into source nodes for section 03.
+
+Use line, depth, typography, and negative space instead of a stack of outlined cards. Keep the forms abstract enough to avoid implying a real Quantum screen or operating procedure. The concept is a visual direction for Grok's first pass; exact geometry and execution remain for browser art direction with Martin.
+
+## Sections 03-05 content direction - locked
+
+- **03 - Give every signal context.** Show information sources becoming understandable through their relationships and origin. Keep this at the information-architecture level until Quantum's actual UI and workflows are known.
+- **04 - Make the next action clear.** Demonstrate hierarchy as a principle: context remains available, attention is guided, and the next action is distinguishable. Use abstract signals and typography, not an invented operational screen.
+- **05 - Build patterns that scale.** Show how repeatable design patterns adapt to differing constraints and densities. Use abstract states/layouts; do not imply that these are Quantum's shipped components or design system.
 
 ## Detailed 3D art direction - open
 
@@ -88,8 +102,8 @@ Implement a first browser-reviewable prototype of sections 01 and 02. After the 
 ### Locked copy and behavior
 
 - Section 01 headline: **Make the next decision visible.**
-- Section 02 headline: **Start with the workflow.**
-- Preserve the current supporting copy unless Martin directs a change: `Complex systems, one picture an operator can act on.` and `The picture follows the job, not the other way around.`
+- Section 02 headline: **The user's goal shapes the view.**
+- Section 01 supporting copy remains `Complex systems, one picture an operator can act on.` Section 02 supporting copy is open; do not treat the current `The picture follows the job, not the other way around.` line as locked.
 - The loader remains the existing Quantum-branded loader. The hero entrance begins after its completion signal; scrolling then drives the move from the final hero signal into the workflow path. Do not block or hijack scroll.
 - Keep the chapter sequence `Plan`, `Configure`, `Monitor`, `Act`, `Review`. The current draft highlights `Configure`; retain it for the first pass unless the scene needs a different visible stage, and report any proposed change.
 

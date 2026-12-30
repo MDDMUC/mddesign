@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="tokens.css?v=3" />
   <link rel="stylesheet" href="/blackwave-static/parts.css?v=234" />
-  <link rel="stylesheet" href="parts.css?v=30" />
+  <link rel="stylesheet" href="parts.css?v=45" />
   <script>
     document.documentElement.classList.add("is-booting");
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -45,10 +45,9 @@
         <div class="index__links">
           <a href="#open" aria-label="01"></a>
           <a href="#workflow" aria-label="02"></a>
-          <a href="#systems" aria-label="03"></a>
-          <a href="#signal" aria-label="04"></a>
-          <a href="#explain" aria-label="05"></a>
-          <a href="#surface" aria-label="06"></a>
+          <a href="#context" aria-label="03"></a>
+          <a href="#action" aria-label="04"></a>
+          <a href="#patterns" aria-label="05"></a>
           <a href="#portrait" aria-label="Me"></a>
           <a href="#awards" aria-label="Awards"></a>
           <a href="#teaching" aria-label="Teach"></a>
@@ -87,76 +86,72 @@
         </div>
       </section>
 
-      <section class="frame" id="workflow">
-        <p class="frame__num">02</p>
-        <h1 class="display display--m h-rise">
-          <span class="h-line"><span class="h-line__in">Start with the workflow.</span></span>
-        </h1>
-        <p class="display__line">The picture follows the job, not the other way around.</p>
-        <div class="flow" aria-label="Workflow">
-          <span>Plan</span><span class="is-now">Configure</span><span>Monitor</span><span>Act</span><span>Review</span>
+      <section class="frame frame--station" id="workflow"></section>
+
+      <section class="frame frame--chapter frame--scrub" id="context">
+        <svg class="sources" id="sources" viewBox="0 0 1440 900" aria-hidden="true">
+          <g id="source-lines" fill="none" stroke="#d8d8d4" stroke-width="1.25">
+            <line data-source="wide" pathLength="1" x1="720" y1="72" x2="720" y2="200" />
+            <line data-source="air" pathLength="1" x1="180" y1="250" x2="720" y2="360" />
+            <line data-source="land" pathLength="1" x1="1260" y1="250" x2="720" y2="360" />
+            <line data-source="water" pathLength="1" x1="300" y1="430" x2="720" y2="360" />
+            <line data-source="report" pathLength="1" x1="1140" y1="430" x2="720" y2="360" />
+          </g>
+          <g id="source-dots" fill="#f2f2f0">
+            <circle data-source="wide" cx="720" cy="72" r="5" />
+            <circle data-source="air" cx="180" cy="250" r="5" />
+            <circle data-source="land" cx="1260" cy="250" r="5" />
+            <circle data-source="water" cx="300" cy="430" r="5" />
+            <circle data-source="report" cx="1140" cy="430" r="5" />
+            <circle id="source-hub" cx="720" cy="360" r="4" />
+          </g>
+          <g id="source-names" fill="#f2f2f0" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="15" font-weight="500">
+            <text data-source="wide" x="736" y="78">Wide look</text>
+            <text data-source="air" x="164" y="236" text-anchor="end">Air</text>
+            <text data-source="land" x="1276" y="236">Land</text>
+            <text data-source="water" x="284" y="418" text-anchor="end">Water</text>
+            <text data-source="report" x="1156" y="418">Report</text>
+          </g>
+          <text id="source-act" x="720" y="396" text-anchor="middle" fill="#c8ff00" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">Look closer.</text>
+        </svg>
+        <div class="scrub" id="context-scrub">
+          <p class="scrub__kicker">Give every signal context.</p>
+          <h1 class="scrub__title" id="context-title">Wide look.</h1>
+          <p class="scrub__line" id="context-line">A broad picture arrives first. It is not the only picture.</p>
+          <div class="scrub__track"><i id="context-fill"></i></div>
+          <ol class="scrub__steps" id="context-steps">
+            <li>Wide look</li>
+            <li>Air</li>
+            <li>Land</li>
+            <li>Water</li>
+            <li>Report</li>
+          </ol>
         </div>
       </section>
 
-      <section class="frame" id="systems">
-        <p class="frame__num">03</p>
-        <h1 class="display display--m h-rise">
-          <span class="h-line"><span class="h-line__in">Many systems.</span></span>
-          <span class="h-line"><span class="h-line__in">One picture.</span></span>
-        </h1>
-        <p class="display__line">Air, land, sea, and sensor read as one layer. This is a study, not a product screen.</p>
-      </section>
-
-      <section class="frame" id="signal">
-        <p class="frame__num">04</p>
-        <h1 class="display display--m h-rise">
-          <span class="h-line"><span class="h-line__in">Put signal before noise.</span></span>
-        </h1>
-        <p class="display__line">Context, then state, then the thing that needs a person.</p>
-        <div class="study" id="study" data-emphasis="all">
-          <p class="study__label">Invented study · no live data</p>
-          <div class="seg" data-specimen="priority" role="group" aria-label="Priority filter">
-            <button type="button" data-emphasis="all" aria-pressed="true">All</button>
-            <button type="button" data-emphasis="status" aria-pressed="false">Status</button>
-            <button type="button" data-emphasis="alerts" aria-pressed="false">Alerts</button>
-          </div>
-          <div class="study__row" data-kind="status"><span>Field</span><strong>North sector · clear</strong></div>
-          <div class="study__row" data-kind="status"><span>Link</span><strong>Four sources · one view</strong></div>
-          <div class="study__row" data-kind="alert"><span>Alert</span><strong>One item needs attention</strong></div>
-          <div class="study__row" data-kind="status"><span>Next</span><strong>Confirm before detail</strong></div>
+      <section class="frame frame--chapter frame--scrub" id="action">
+        <div class="scrub">
+          <p class="scrub__kicker">Make the next action clear.</p>
+          <h1 class="scrub__title" id="action-title">The rest stays.</h1>
+          <p class="scrub__line" id="action-line">Context does not leave to make the action loud.</p>
+          <div class="scrub__track"><i id="action-fill"></i></div>
+          <ol class="scrub__steps" id="action-steps">
+            <li>The rest stays</li>
+            <li>One comes forward</li>
+            <li>Look closer</li>
+          </ol>
         </div>
       </section>
 
-      <section class="frame" id="explain">
-        <p class="frame__num">05</p>
-        <h1 class="display display--m h-rise">
-          <span class="h-line"><span class="h-line__in">Make the system explain itself.</span></span>
-        </h1>
-        <p class="display__line">A restriction stays visible, with the reason beside it.</p>
-        <div class="study">
-          <div class="study__row"><span>Range</span><strong>Available</strong></div>
-          <div class="study__row"><span>Second source</span><strong>Unavailable · needs the first link</strong></div>
-          <div class="study__row"><span>Note</span><strong>The limit is the constraint, not a hidden error.</strong></div>
-        </div>
-      </section>
-
-      <section class="frame" id="surface">
-        <p class="frame__num">06</p>
-        <h1 class="display display--m h-rise">
-          <span class="h-line"><span class="h-line__in">One rule, every surface.</span></span>
-        </h1>
-        <p class="display__line">Same parts. Density changes. The meaning does not.</p>
-        <div class="seg" data-specimen="scale" role="group" aria-label="Field or room">
-          <button type="button" data-density="field" aria-pressed="false">Field</button>
-          <button type="button" data-density="room" aria-pressed="true">Room</button>
-        </div>
-        <div class="board" id="component-board" data-density="room">
-          <div class="chip"><b>Status</b><span>Default</span></div>
-          <div class="chip is-warning"><b>Alert</b><span>Warning</span></div>
-          <div class="chip"><b>Map</b><span>Active</span></div>
-          <div class="chip"><b>Command</b><span>Confirmed</span></div>
-          <div class="chip is-off"><b>Filter</b><span>Unavailable</span></div>
-          <div class="chip"><b>Timeline</b><span>Context</span></div>
+      <section class="frame frame--chapter frame--close" id="patterns">
+        <div class="close-hold">
+          <h1 class="chapter-title h-rise" id="close-pay">
+            <span class="h-line"><span class="h-line__in">A clearer interface pays for itself.</span></span>
+          </h1>
+          <p class="close__source" id="close-source">Top-quartile design performers grew revenue 32 percentage points faster, and shareholder returns 56, over five years. <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-business-value-of-design" target="_blank" rel="noopener noreferrer">McKinsey, 2018</a>. A human-factors decision screen: the right path 94 times in 100, against 84, and 21 seconds sooner. <a href="https://qualitysafety.bmj.com/content/29/4/329" target="_blank" rel="noopener noreferrer">BMJ Quality &amp; Safety, 2020</a>. Studies of other fields.</p>
+          <h1 class="chapter-title h-rise close__life" id="close-life">
+            <span class="h-line"><span class="h-line__in">A faster, clearer decision is a life.</span></span>
+          </h1>
         </div>
       </section>
     </div>
@@ -1091,7 +1086,45 @@
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="mission-interface.js?v=72"></script>
+  <div class="sat" id="sat" aria-hidden="true">
+    <img src="/quantum-systems-static/satellite-topo.jpg" alt="">
+    <canvas id="sat-static" width="480" height="270"></canvas>
+    <h1 class="sat__title">Always start with the user.</h1>
+  </div>
+  <div class="hud" id="sat-ui" aria-hidden="true">
+    <div class="hud__call">
+      <span class="hud__reticle"></span>
+      <span class="hud__tag">Swarm Delta</span>
+    </div>
+    <aside class="hud__panel">
+      <p class="hud__head"><i></i>View settings</p>
+      <ul>
+        <li><span></span>Routes</li>
+        <li><span></span>Areas of interest</li>
+        <li><span></span>Points of interest</li>
+        <li><span></span>No fly zones</li>
+        <li class="is-on"><span></span>Swarms</li>
+        <li class="is-on"><span></span>SigInt</li>
+        <li class="is-on"><span></span>Acoustic detections</li>
+        <li class="is-on"><span></span>IMSI catcher</li>
+        <li class="is-on"><span></span>Mesh network</li>
+      </ul>
+    </aside>
+    <div class="hud__layers" aria-hidden="true"></div>
+    <div class="hud__mini">
+      <i></i><i></i><i></i><i></i>
+      <b></b>
+      <em></em>
+    </div>
+    <div class="hud__craft" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48">
+        <path d="M24 6 L30 24 L24 21 L18 24 Z" fill="#111"/>
+        <path d="M10 27 H38 L34 31 H14 Z" fill="#111"/>
+        <path d="M22 31 H26 L24 40 Z" fill="#111"/>
+      </svg>
+    </div>
+  </div>
+  <script type="module" src="mission-interface.js?v=106"></script>
   <script type="module" src="about.js?v=2"></script>
   <script src="end-field.js?v=1"></script>
   <script>
@@ -1128,11 +1161,17 @@
         document.querySelectorAll(".h-line__in").forEach(function (el) { el.style.setProperty("--rise", "1"); });
         return;
       }
-      var lines = document.querySelectorAll("#story h1.h-rise .h-line__in");
+      var lines = document.querySelectorAll("#story h1.h-rise .h-line");
       function paint() {
-        lines.forEach(function (el) {
-          var rise = el.getBoundingClientRect().top < window.innerHeight * 0.78 ? 1 : 0;
-          el.style.setProperty("--rise", String(rise));
+        var vh = window.innerHeight;
+        var span = vh * 0.28;
+        var start = vh * 0.9;
+        lines.forEach(function (line) {
+          if (line.closest("#close-life")) return;
+          var rise = (start - line.getBoundingClientRect().top) / span;
+          if (rise < 0) rise = 0;
+          if (rise > 1) rise = 1;
+          line.style.setProperty("--rise", rise.toFixed(3));
         });
       }
       paint();
