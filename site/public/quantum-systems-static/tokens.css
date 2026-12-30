@@ -57,6 +57,8 @@
   --font-display: Montserrat, Helvetica, "Helvetica Neue", Arial, sans-serif;
   --qs-olive: #9f9f00;
   --qs-blue: #0010ed;
+  /* Mosaic signal. Branded color on the dots, tags, and scroll cue. */
+  --qs-signal: #c8ff00;
 
   --fw-display: 500;
   --fw-book: 400;
@@ -154,4 +156,55 @@
   :root {
     --dur-reveal: 0ms;
   }
+}
+
+/*
+ * Quantum Systems headline library.
+ * Source: https://quantum-systems.com/brand-portal/ (Typography, 2025).
+ * Corporate face is Montserrat, used the same way in print and on the web.
+ * Their Montserrat zip is not vendored. The page loads the same family
+ * from Google Fonts (400, 500, 600, 700).
+ * Colors published on that page, recorded here and not applied to the
+ * landscape or to #about:
+ *   Quantum Black #000000, Cloud White #ffffff,
+ *   Governmental Olive #9f9f00, Commercial Blue #0010ed.
+ * These tokens exist only under #story. #about keeps the root tokens.
+ */
+#story {
+  --qs-black: #000000;
+  --qs-white: #ffffff;
+  --qs-olive: #9f9f00;
+  --qs-blue: #0010ed;
+  --qs-signal: #c8ff00;
+
+  --qs-font: "Montserrat", Helvetica, "Helvetica Neue", Arial, sans-serif;
+
+  --qs-fw-regular: 400;
+  --qs-fw-medium: 500;
+  --qs-fw-semibold: 600;
+  --qs-fw-bold: 700;
+
+  /* Hero, the large line over the field. Sentence case, bold. */
+  --qs-fs-hero: clamp(2.15rem, 4.4vw, 4.25rem);
+  --qs-lh-hero: 0.96;
+  --qs-track-hero: -0.03em;
+  --qs-fw-hero: var(--qs-fw-bold);
+
+  /* Chapter headlines under the field. */
+  --qs-fs-chapter: clamp(2rem, 3.6vw, 3.25rem);
+  --qs-lh-chapter: 1.05;
+  --qs-track-chapter: -0.025em;
+  --qs-fw-chapter: var(--qs-fw-semibold);
+
+  /* Short ride lines and the air / land / sea tags. */
+  --qs-fs-line: 0.9375rem;
+  --qs-lh-line: 1.25;
+  --qs-track-line: 0.01em;
+  --qs-fw-line: var(--qs-fw-medium);
+
+  --qs-fs-tag: 0.75rem;
+  --qs-track-tag: 0.08em;
+  --qs-fw-tag: var(--qs-fw-medium);
+
+  --qs-ink: #f2f2f0;
 }

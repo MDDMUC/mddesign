@@ -1,6 +1,6 @@
 # Quantum Systems — One-Scroll Application Plan
 
-**Status:** First-iteration handoff for Grok. Planning only; no Quantum page has been built or submitted.
+**Status:** Initial first-iteration slice is committed in `0cc0d94`; the approved top-half narrative is now five sections. The locked hero and five-section direction live in `memory/QUANTUM_TOP_FIVE_HANDOFF.md`. Exact per-section 3D art direction is still open. Not submitted.
 **Application:** UX/UI Designer (m/f/d), Quantum Systems GmbH, Gilching
 **Job:** https://career.quantum-systems.com/o/uxui-designer-mfd
 **Target route:** `/quantum-systems`
@@ -92,7 +92,7 @@ Small filter controls such as `ALL`, `STATUS`, and `ALERTS` change which informa
 - Keep the number of interactive moments to two at most in the first iteration.
 - Every interaction must answer a role requirement; no novelty interaction for its own sake.
 
-## First-iteration scroll spine
+## Superseded 11-section planning draft
 
 ### 01 — Make the next decision visible
 

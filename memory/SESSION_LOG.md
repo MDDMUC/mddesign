@@ -452,3 +452,89 @@ Append-only. Newest entries at the **bottom**.
 **Checks:** `node --check public/quantum-systems-static/about.js`, `npm.cmd run typecheck`, and `npm.cmd run build` all pass.
 
 **Next:** Martin reviews the restored Quantum lower-half visuals. Build chapters 07–11 only after approval. Tracking remains deferred.
+
+## 2026-12-30 - Add Codex orchestrator skill and resume Quantum review gate
+
+**Focus:** Install a reusable planning skill, then resume from the Quantum Systems handoff.
+
+**Shipped:**
+- Installed the user-level Codex skill `mddesign-orchestrator` for project orientation, application evidence checks, scope and decision gates, bounded executor packets, and durable closeout. It preserves the orchestrator/Grok/Martin split and routes to canonical repo sources instead of duplicating them.
+- Added the skill pointer to `memory/CONTEXT_INDEX.md` and `memory/PROJECT_MEMORY.md`.
+- Re-read the Quantum plan and confirmed the first slice is committed; no implementation work was started because the lower-half visual review is the open gate before chapters 07-11.
+
+**Limitation:** The browser access host was unavailable in this session, so no fresh visual inspection was possible. Existing unrelated untracked assets remain untouched.
+
+**Next:** Martin reviews the restored Quantum lower-half visuals. Then plan the next slice or record targeted feedback before implementation.
+
+
+## 2026-12-30 - Lock Quantum hero and plan five-section top half
+
+**Focus:** Define the Quantum hero and propose a five-chapter narrative for the top half of the one-scroll.
+
+**Shipped:**
+- Locked the hero headline as `Make the next decision visible.`
+- Locked the dot/contour-grid landscape direction and the plus-mark coordinate grid as a separate page-level layer. Kept the terrain a conceptual invented-study visual, not a claim about aircraft capability.
+- Wrote `memory/QUANTUM_TOP_FIVE_HANDOFF.md` with five proposed section headlines, 3D states, continuous transition behavior, scope, and acceptance checks. Sections 02-05 remain pending Martin review.
+- Updated `logs/DECISIONS.md`, `memory/PROJECT_MEMORY.md`, and `memory/CONTEXT_INDEX.md`.
+- This planning pass made no Quantum code edits. Separate uncommitted loader/chapter-rail changes were present in `index.html` and `parts.css`, along with a `boot-mark.js` deletion; these were left untouched and noted in the handoff.
+
+**Next:** Martin reviews the proposed five-section sequence. No implementation packet is authorized until the remaining headlines and section direction are approved.
+
+
+## 2026-12-30 - Lock Quantum hero camera flight
+
+**Focus:** Refine the approved Quantum hero sequence and make it executable as a bounded visual direction.
+
+**Shipped:**
+- Martin locked the browser-viewport-as-camera sequence: overview map, dive to alpine ridge, fast controlled flyover across land and out above the sea, ending at a clear interface signal.
+- The page-level plus grid stays fixed while terrain moves. Brief readable anchors at overview and final signal; the signal carries into the workflow chapter.
+- Added the sequence and guardrails to `memory/QUANTUM_TOP_FIVE_HANDOFF.md`, `logs/DECISIONS.md`, and `memory/PROJECT_MEMORY.md`.
+- Existing uncommitted loader/chapter-rail changes were left untouched.
+
+**Next:** Martin reviews the proposed section 02-05 headlines and content. Then issue the bounded top-half implementation packet.
+
+
+## 2026-12-30 - Lock Quantum five-section narrative
+
+**Focus:** Confirm the top-half Quantum story and identify the remaining art-direction work.
+
+**Shipped:**
+- Martin locked all five section headlines and narrative roles in `memory/QUANTUM_TOP_FIVE_HANDOFF.md`.
+- The five chapters form one continuous scene: terrain, workflow, connected information sources, prioritized map/interface signal, and explanatory reusable interface states. Selective Quantum UI cues are approved without copying the referenced product screen.
+- Marked the former 11-section proposal as superseded and linked the locked plan from project memory and the context index.
+- Confirmed detailed 3D geometry, materials, camera poses, panel layouts, and motion timing are still open.
+
+**Next:** Plan the detailed per-section 3D art direction with Martin, then issue a bounded implementation packet.
+
+
+## 2026-12-30 - Prepare Grok prototype packet for Quantum hero
+
+**Focus:** Convert the approved story into a code-free, bounded handoff for a first browser-reviewable slice.
+
+**Shipped:**
+- Added a detailed Grok packet to `memory/QUANTUM_TOP_FIVE_HANDOFF.md` for sections 01-02 only: hero camera entrance, signal-to-workflow transition, current copy, scope, constraints, review loop, and acceptance checks.
+- The packet explicitly leaves code ownership with Grok and reserves 3D styling decisions for live art direction with Martin.
+- It protects existing uncommitted loader/rail changes and leaves sections 03-05, the About half, Blackwave, tracking, submission, and deployment outside this first slice.
+- No site code was edited in this planning pass.
+
+**Next:** Martin can hand the packet to Grok. Review the first two sections in the browser before expanding the 3D sequence.
+
+---
+
+## 2026-12-30 — Quantum landscape ride, signal color, and headline tokens
+
+**Focus:** Art-direct the scroll-scrubbed opening, then log and commit. Do not push.
+
+**Shipped:**
+- `#story` headline tokens: Montserrat 400/500/600/700. Hero 700, chapters 600. `#about` left on the previous display rules.
+- Mosaic signal `#c8ff00` on the dots, tags, scroll cue, and percentage.
+- Camera from 12% to 34% rides slightly closer and lower beside the air drone, then eases back onto the original path.
+- Land dot starts in the mountain corner under the finished air path, 0.16 above local terrain, pulse scale 0.036.
+- Confirmed quantum-systems.com exposes no CAD or mesh files. Brand portal states Montserrat. Render zips were not downloaded.
+- Cache at this commit: `tokens.css?v=3`, `parts.css?v=27`, `mission-interface.js?v=65`.
+
+**Open:**
+- Martin still reviews the corner start, the 12–34% ease, and the land pulse size in the browser.
+- Not pushed. Not submitted.
+
+**Next:** Take the next camera note from the percentage readout.

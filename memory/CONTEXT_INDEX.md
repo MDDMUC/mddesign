@@ -28,6 +28,7 @@ Coordinate Martin's applications and portfolio work. Martin owns final truth and
 - Application architecture: `memory/APPLICATION_ORCHESTRATOR.md`
 - Grok implementation packet: `memory/TASK_PACKET_TEMPLATE.md`
 - Quantum first-iteration plan: `memory/QUANTUM_ONE_SCROLL_PLAN.md`
+- Quantum top-five hero/section handoff: `memory/QUANTUM_TOP_FIVE_HANDOFF.md` (five-section narrative locked; hero-to-workflow coding packet ready for Grok).
 - Blackwave source package: `C:\Users\heyma\bewerbungen\applications\2026-11-12_blackwave_senior-brand-designer\`
 - Quantum handoff: `C:\Users\heyma\bewerbungen\applications\2026-12-29_quantum-systems_uxui-designer\HANDOFF.md`
 
@@ -48,6 +49,8 @@ From `site/`:
 npm run typecheck
 npm run build
 ```
+
+- Codex planning skill: user-level `mddesign-orchestrator` routes orientation, evidence checks, decision gates, bounded executor packets, and closeout. Use it for planning rather than implementation.
 
 ## Handoff rule
 

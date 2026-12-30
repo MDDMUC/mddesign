@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-beat="open">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,10 +7,10 @@
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="tokens.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css?v=3" />
   <link rel="stylesheet" href="/blackwave-static/parts.css?v=234" />
-  <link rel="stylesheet" href="parts.css?v=3" />
+  <link rel="stylesheet" href="parts.css?v=27" />
   <script>
     document.documentElement.classList.add("is-booting");
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -18,7 +18,14 @@
 </head>
 <body>
   <div class="boot" id="boot" role="status" aria-live="polite">
-    <canvas class="boot__mesh" id="boot-mark-view" aria-hidden="true"></canvas>
+    <div class="boot__logo-spin">
+      <div class="boot__logo-turn">
+        <svg class="boot__logo" viewBox="0 0 200 200" role="img" aria-label="Quantum Systems">
+          <polygon points="129,47 161,47 131,99 99,99" />
+          <polygon points="69,101 101,101 71,153 39,153" />
+        </svg>
+      </div>
+    </div>
     <span class="boot__tick boot__tick--nw"></span>
     <span class="boot__tick boot__tick--ne"></span>
     <span class="boot__tick boot__tick--sw"></span>
@@ -32,29 +39,48 @@
   </div>
   <nav class="index" aria-label="Chapters">
     <span class="index__label">Quantum Systems</span>
-    <a href="#open" aria-label="01"></a>
-    <a href="#workflow" aria-label="02"></a>
-    <a href="#systems" aria-label="03"></a>
-    <a href="#signal" aria-label="04"></a>
-    <a href="#explain" aria-label="05"></a>
-    <a href="#surface" aria-label="06"></a>
-    <a href="#portrait" aria-label="Me"></a>
-    <a href="#awards" aria-label="Awards"></a>
-    <a href="#teaching" aria-label="Teach"></a>
-    <a href="#practices" aria-label="Studios"></a>
-    <a href="#quotes" aria-label="Quotes"></a>
-    <a href="#life" aria-label="Life"></a>
-    <a href="#together" aria-label="End"></a>
+    <div class="index__meter">
+      <div class="index__track">
+        <span class="index__thumb" id="index-thumb"></span>
+        <div class="index__links">
+          <a href="#open" aria-label="01"></a>
+          <a href="#workflow" aria-label="02"></a>
+          <a href="#systems" aria-label="03"></a>
+          <a href="#signal" aria-label="04"></a>
+          <a href="#explain" aria-label="05"></a>
+          <a href="#surface" aria-label="06"></a>
+          <a href="#portrait" aria-label="Me"></a>
+          <a href="#awards" aria-label="Awards"></a>
+          <a href="#teaching" aria-label="Teach"></a>
+          <a href="#practices" aria-label="Studios"></a>
+          <a href="#quotes" aria-label="Quotes"></a>
+          <a href="#life" aria-label="Life"></a>
+          <a href="#together" aria-label="End"></a>
+        </div>
+      </div>
+      <p class="index__num" id="index-num">01</p>
+    </div>
   </nav>
   <p class="beat" id="beat">01  Decision</p>
   <main>
     <div id="story">
+      <div class="plus-field" id="plus-field" aria-hidden="true"></div>
       <div class="film"><canvas id="view" class="bg-vessel" aria-hidden="true"></canvas></div>
+      <p class="scroll-pct" id="scroll-pct" aria-hidden="true">0%</p>
+      <p class="drone-line" id="drone-line" aria-hidden="true"></p>
+      <div class="craft-tags" id="craft-tags" hidden>
+        <div class="craft-tag" id="tag-air"><span>air</span><i></i></div>
+        <div class="craft-tag" id="tag-land"><span>land</span><i></i></div>
+        <div class="craft-tag" id="tag-sea"><span>sea</span><i></i></div>
+      </div>
 
       <section class="frame frame--hero" id="open">
-        <p class="frame__kicker">Interface study — invented scenario</p>
-        <h1 class="display h-hero" id="hero-title">Make the next decision visible.</h1>
-        <p class="display__line">Complex systems, one picture an operator can act on.</p>
+        <div class="hero-hold">
+          <h1 class="display h-hero" id="hero-title">Make the next decision visible.</h1>
+          <div class="scroll-cue-row">
+            <div class="scroll-mouse scroll-mouse--signal" id="scroll-cue" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
       </section>
 
       <section class="frame" id="workflow">
@@ -1061,8 +1087,7 @@
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="boot-mark.js?v=1"></script>
-  <script type="module" src="mission-interface.js?v=1"></script>
+  <script type="module" src="mission-interface.js?v=65"></script>
   <script type="module" src="about.js?v=2"></script>
   <script src="end-field.js?v=1"></script>
   <script>
@@ -1081,6 +1106,15 @@
           if (item === active) item.a.setAttribute("aria-current", "true");
           else item.a.removeAttribute("aria-current");
         });
+        var thumb = document.getElementById("index-thumb");
+        var num = document.getElementById("index-num");
+        var at = Math.max(0, items.indexOf(active));
+        if (thumb) {
+          var travel = thumb.parentElement.clientHeight - thumb.offsetHeight;
+          var t = items.length > 1 ? at / (items.length - 1) : 0;
+          thumb.style.transform = "translateY(" + (travel * t).toFixed(1) + "px)";
+        }
+        if (num) num.textContent = (at + 1 < 10 ? "0" : "") + (at + 1);
       }
       paint();
       window.addEventListener("scroll", paint, { passive: true });
