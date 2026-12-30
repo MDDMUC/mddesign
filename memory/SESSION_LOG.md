@@ -438,3 +438,17 @@ Append-only. Newest entries at the **bottom**.
 **Left out of the commit on purpose:** `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, `memory/YCA_ARCHIVE.md`.
 
 **Next:** Chapters 07–11, or a Quantum close and PDF, only when Martin asks. Do not submit the application.
+---
+
+## 2026-12-30 — Session closeout and commit
+
+**Focus:** Close out the Quantum Systems restoration session and separate committed project work from unrelated untracked assets.
+
+**Shipped:**
+- Rewrote `memory/SESSION_HANDOFF.md` so the next session starts from the committed Quantum state rather than the older Portco Proof context.
+- Confirmed the Quantum implementation is already committed as `0cc0d94` and the working tree has no modified tracked code.
+- Kept `.tmp-shots/`, Martin 3D experiments, YCA video assets, PDFs, and other unrelated untracked work out of the commit.
+
+**Checks:** `node --check public/quantum-systems-static/about.js`, `npm.cmd run typecheck`, and `npm.cmd run build` all pass.
+
+**Next:** Martin reviews the restored Quantum lower-half visuals. Build chapters 07–11 only after approval. Tracking remains deferred.

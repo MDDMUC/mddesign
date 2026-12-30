@@ -2,47 +2,53 @@
 
 > Rewrite this whole file at session end. Next session reads this first after the protocol.
 
-**Last updated:** 2026-12-30
-**Session:** Closed. Quantum one-scroll locked, logged, and pushed. Not submitted as an application.
+**Last updated:** 2026-12-30  
+**Session:** Quantum Systems one-scroll lower-half restoration is committed. Not submitted.
 
 ---
 
 ## Current focus
 
-1. **Quantum Systems UX/UI Designer (m/f/d)** is the active application. On-site in Gilching. Job: `https://career.quantum-systems.com/o/uxui-designer-mfd`. The page is `https://martindrexler.com/quantum-systems` once this push is live. It is noindex. Do not submit the application from here.
-2. **Page shape, locked:** top half is the Quantum interface study (six chapters, dark field, scroll-driven Three.js). Bottom half is the Blackwave about sequence on white, starting at "Hello, I'm Martin": portrait, awards, teaching, practices (Haimish, GHOSTSignal, Martin Drexler Design), quotes, life, close. Blackwave files were not edited. Assets are loaded from `/blackwave-static/`. No visit tracking.
-3. **Evidence:** CEPRES PE.Analyzer is primary. Keller is secondary. Do not claim maps, live monitoring, control applications, defence or aviation product work, or a hardware-company design system.
-4. **Before submission:** Martin decides Gilching attendance, start date, and salary. Those stay off the public page.
-5. **Portco Proof** stays a local note. Words: `C:\Users\heyma\bewerbungen\side-projects\portco-proof\`. View: `design/portco-proof/index.html`. Do not send the letter or publish a sales page unless he asks.
-6. **Interview deck** is unchanged. `https://www.martindrexler.com/presentation` is 42 slides. 2022 schools and students stay XXX. Do not edit `/work/planetarie` from the deck. Harris medals stay off.
+1. **Quantum Systems UX/UI Designer (m/f/d)** is the active application context. The role is on-site in Gilching and emphasizes complex technical products, data-heavy operational interfaces, Figma, design systems, and Product/Engineering collaboration. Job page: `https://career.quantum-systems.com/o/uxui-designer-mfd`.
+2. This repo is the main application orchestration layer. A parallel agent works in `C:\Users\heyma\bewerbungen`; coordinate with it for application writing and artifacts.
+3. The local route `/quantum-systems` is a separate Blackwave sibling at `site/public/quantum-systems-static/`. Quantum chapters 01–06 flow into the copied Blackwave About/credentials second act.
+4. The lower renderer is restored: globe/map/city, portrait, awards, teaching, practices, life collage, climbing/stars, and contact choreography are present. The copied renderer’s missing functions and easing/asset-event contract mismatches were fixed in `about.js`.
+5. Blackwave remains untouched. The Quantum page reuses Blackwave assets by path, has no tracking, and has not been submitted. Tracking stays deferred.
+6. Primary evidence remains CEPRES PE.Analyzer; Keller is secondary. Do not claim maps, live monitoring, control applications, defence/aviation product work, or a hardware-company design system unless Martin confirms evidence.
+7. Chapters 07–11 remain the next planned Quantum slice after Martin reviews this shell. See `memory/QUANTUM_ONE_SCROLL_PLAN.md`.
 
 ---
 
-## What changed this sitting
+## What shipped
 
-- Built `/quantum-systems` as a sibling of Blackwave, then matched the black-top / white-about split.
-- Restored the GHOSTSignal practice card between Haimish and Martin Drexler Design.
-- Locked the page in `logs/DECISIONS.md` and committed it as `0cc0d94`.
-- This close writes the session log and pushes `main`.
+- Quantum one-scroll first slice and restored Blackwave second act are committed in `0cc0d94` (`Lock the Quantum Systems one-scroll as a Blackwave sibling`).
+- The production build passes and includes `/quantum-systems`.
+- The browser check confirmed the Quantum renderer and complete lower content are present.
+- This closeout updates the session log and handoff only; no unrelated assets are staged.
 
 ---
 
-## Blockers
+## Checks
 
-- Chapters 07–11 of the Quantum plan (scale as its own chapter, design review, V1/V2, CEPRES proof, a Quantum close) are not built. The about close is still the Blackwave close, including the Blackwave PDFs.
-- The loader mark is drawn geometry, not the official Quantum logo file.
-- No tracking. Do not reuse `/api/blackwave`.
+- `node --check public/quantum-systems-static/about.js`
+- `npm.cmd run typecheck`
+- `npm.cmd run build`
+
+All passed. The build required network permission to fetch the already-configured Google Fonts.
 
 ---
 
 ## Next
 
-When he asks: chapters 07–11, or a Quantum-specific close and PDF. Until then leave the locked page alone.
+1. Martin reviews the restored Quantum lower-half visuals.
+2. Iterate only on confirmed design/content feedback.
+3. Build chapters 07–11 when Martin approves the first shell.
+4. Keep tracking and submission wiring deferred until the page is final.
 
 ---
 
-## Do not forget
+## Do not commit
 
-- CEPRES stays consulting. GHOSTSignal stays off CVs. It is on this one-scroll because Martin asked for the third practice card. NDA blocklist unchanged.
-- Do not commit `.tmp-shots/`, `site/public/videos/yca/`, `martin-3d`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, or `memory/YCA_ARCHIVE.md`.
-- Do not edit `site/public/blackwave-static/` to change the Quantum page.
+Keep unrelated existing work out of the next commit unless Martin explicitly asks: `.tmp-shots/`, `site/public/videos/yca/`, `site/app/martin-3d/`, `site/public/martin-3d/`, the Manwë resume PDF, `_pe-analyzer-src.pdf`, `martin-portrait - small.jpg`, and `memory/YCA_ARCHIVE.md`.
+
+CEPRES stays consulting. GHOSTSignal stays off CVs. NDA blocklist unchanged.
